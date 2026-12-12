@@ -27,13 +27,6 @@ export function organizationSchema() {
     description: siteConfig.description,
     foundingDate: siteConfig.founded,
     email: siteConfig.email,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: siteConfig.address.locality,
-      addressRegion: siteConfig.address.region,
-      postalCode: siteConfig.address.postalCode,
-      addressCountry: siteConfig.address.country,
-    },
     sameAs: [
       siteConfig.socials.linkedin,
       siteConfig.socials.x,
