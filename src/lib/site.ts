@@ -29,7 +29,7 @@ export const siteConfig = {
     github: 'https://github.com/HELIOS-AI-Lab/',
   },
   product: {
-    url: 'https://helios-tech.co.in/',
+    url: 'https://portfolio.thehelios.co.in/',
   },
 } as const;
 
