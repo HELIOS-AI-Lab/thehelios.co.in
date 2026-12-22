@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { fillTimeError, overLimit } from '@/lib/form-guard';
 import { siteConfig } from '@/lib/site';
 
 /**
@@ -15,15 +16,20 @@ import { siteConfig } from '@/lib/site';
  *
  * Each sender also gets a fixed-text confirmation email.
  *
- * ponytail: honeypot + length caps only. The confirmation email goes to whatever
- * address is typed in, so add Turnstile or a Cloudflare WAF rate-limit rule on
- * /api/contact as soon as spam or abuse shows up.
+ * Bot checks: honeypot, minimum fill time, size and length caps, and a small per-IP and
+ * per-address limit (OPS #36). They stop simple bots; a script written for this form still
+ * needs Turnstile or a Cloudflare rate-limit rule on /api/contact, because the confirmation
+ * email goes to whatever address is typed in.
  */
+
+// The longest valid form is about 25 kB.
+export const config = { api: { bodyParser: { sizeLimit: '64kb' } } };
 
 const KINDS = ['contact', 'student', 'newsletter'] as const;
 type Kind = (typeof KINDS)[number];
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// No <>,;:"() either: "Name <a@b.co>" would reach Resend as a display name.
+const EMAIL_RE = /^[^\s@<>,;:"()]+@[^\s@<>,;:"()]+\.[^\s@<>,;:"()]{2,}$/;
 const LIMITS = { name: 120, email: 254, phone: 32, platform: 120, college: 160, interest: 160, message: 5000 };
 // Optional mobile number: 7-15 digits, with + ( ) - and spaces allowed.
 const PHONE_RE = /^\+?[\d\s()-]{7,20}$/;
@@ -54,6 +60,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).json({ ok: true });
   }
 
+  const tooFast = fillTimeError(body.elapsed);
+  if (tooFast) return res.status(400).json({ ok: false, error: tooFast });
+
   const f = {
     name: clean(body.name, 'name'),
     email: clean(body.email, 'email'),
@@ -81,6 +90,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (!apiKey) {
     console.error('contact: RESEND_API_KEY is not set');
     return res.status(503).json({ ok: false, error: 'Sending is not available right now.' });
+  }
+
+  // 20 per IP: a whole college can share one address.
+  const ip = req.headers['cf-connecting-ip'];
+  if ((ip && overLimit(`ip:${ip}`, 20)) || overLimit(`to:${f.email.toLowerCase()}`, 3)) {
+    return res
+      .status(429)
+      .json({ ok: false, error: `Too many messages. Please try later or write to ${siteConfig.email}.` });
   }
 
   const subject = oneLine(

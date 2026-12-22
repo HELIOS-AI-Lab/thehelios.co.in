@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Check, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Honeypot from '@/components/shared/Honeypot';
 import { siteConfig } from '@/lib/site';
 
 // Native SVGs to replace the removed Lucide brand icons
@@ -53,6 +54,7 @@ export default function Footer() {
           kind: 'newsletter',
           email: form.email.value,
           website: form.website.value,
+          elapsed: e.timeStamp, // ms since the page loaded
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
@@ -206,14 +208,7 @@ export default function Footer() {
                     'Join'
                   )}
                 </button>
-                <input
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
-                />
+                <Honeypot />
               </form>
             )}
             {subscribeError && (

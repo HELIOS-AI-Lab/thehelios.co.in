@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import Honeypot from '@/components/shared/Honeypot';
 import { cn } from '@/lib/cn';
 import { fadeInUp, staggerContainer, EASE_SOFT } from '@/lib/motion';
 
@@ -100,6 +101,7 @@ export default function ContactForm({ variant = 'general' }: ContactFormProps) {
           kind: variant === 'student' ? 'student' : 'contact',
           ...fields,
           website,
+          elapsed: e.timeStamp, // ms since the page loaded
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
@@ -242,15 +244,7 @@ export default function ContactForm({ variant = 'general' }: ContactFormProps) {
         error={errors.message}
       />
 
-      {/* Honeypot: hidden from people and screen readers, filled by bots */}
-      <input
-        type="text"
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="absolute -left-[9999px] h-0 w-0 opacity-0"
-      />
+      <Honeypot />
 
       {submitError && (
         <p role="alert" className="text-[13px] font-medium text-error-600">
