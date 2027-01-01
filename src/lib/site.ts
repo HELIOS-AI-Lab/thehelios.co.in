@@ -6,16 +6,17 @@
 
 export const siteConfig = {
   name: 'HELIOS AI Labs',
-  legalName: 'Helios AI Labs Pvt Ltd',
+  legalName: 'HELIOS AI Labs Private Limited',
   shortName: 'HELIOS',
-  url: 'https://thehelios.co.in',
+  url: 'https://heliosailabs.com',
   locale: 'en_IN',
   description:
-    'HELIOS AI Labs builds explainable, self-evolving AI agents for finance, education and public systems — starting with Bharat and scaling globally.',
-  tagline: "Bharat's Open AI Wealth Engine",
-  founded: '2025',
-  email: 'info@thehelios.co.in',
-  privacyEmail: 'privacy@thehelios.co.in',
+    'HELIOS AI Labs makes HELIOS, a read-only portfolio app for Indian investors. See every broker account in one view, with plain answers about your own holdings.',
+  tagline: 'Your whole portfolio, explained',
+  founded: '2026-05-18',
+  email: 'contact@heliosailabs.com',
+  supportEmail: 'support@heliosailabs.com',
+  privacyEmail: 'privacy@heliosailabs.com',
   ogImage: '/og-image.png',
   address: {
     locality: 'Bejjanki',
@@ -29,6 +30,7 @@ export const siteConfig = {
     github: 'https://github.com/HELIOS-AI-Lab/',
   },
   product: {
+    // Moves to portfolio.heliosailabs.com once the app answers there.
     url: 'https://portfolio.thehelios.co.in/',
   },
 } as const;
@@ -41,8 +43,7 @@ export const siteRoutes = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/product', priority: 0.9, changefreq: 'weekly' },
   { path: '/about', priority: 0.8, changefreq: 'monthly' },
-  { path: '/students', priority: 0.8, changefreq: 'weekly' },
-  { path: '/developers', priority: 0.8, changefreq: 'monthly' },
+  { path: '/careers', priority: 0.5, changefreq: 'monthly' },
   { path: '/contact', priority: 0.7, changefreq: 'monthly' },
   { path: '/privacy', priority: 0.3, changefreq: 'yearly' },
   { path: '/terms', priority: 0.3, changefreq: 'yearly' },

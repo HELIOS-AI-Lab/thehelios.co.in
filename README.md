@@ -1,6 +1,6 @@
-# thehelios.co.in
+# heliosailabs.com
 
-Official website of HELIOS AI Lab, live at [thehelios.co.in](https://thehelios.co.in).
+Official website of HELIOS AI Lab, live at [heliosailabs.com](https://heliosailabs.com).
 
 This is a [Next.js](https://nextjs.org) project (Pages Router) deployed to Cloudflare Workers using [OpenNext](https://opennext.js.org/cloudflare).
 

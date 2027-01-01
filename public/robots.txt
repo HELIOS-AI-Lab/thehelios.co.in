@@ -5,4 +5,4 @@ Allow: /
 Disallow: /404
 Disallow: /500
 
-Sitemap: https://thehelios.co.in/sitemap.xml
+Sitemap: https://heliosailabs.com/sitemap.xml

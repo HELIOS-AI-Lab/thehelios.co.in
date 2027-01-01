@@ -7,10 +7,10 @@ import { Reveal } from '@/components/ui/Reveal';
 import { riseIn } from '@/lib/motion';
 
 const destinations = [
-  { href: '/product', label: 'HELIOS Buddy', hint: 'The product' },
-  { href: '/about', label: 'About the lab', hint: 'Mission and team' },
-  { href: '/students', label: 'Fellowship', hint: 'For students' },
-  { href: '/developers', label: 'Engineering', hint: 'For builders' },
+  { href: '/product', label: 'HELIOS', hint: 'The product' },
+  { href: '/about', label: 'About', hint: 'The company' },
+  { href: '/careers', label: 'Careers', hint: 'Work with us' },
+  { href: '/contact', label: 'Contact', hint: 'Questions and support' },
 ];
 
 export default function NotFoundPage() {
@@ -43,15 +43,14 @@ export default function NotFoundPage() {
 
           <Reveal immediate variants={riseIn}>
             <h1 className="text-fluid-display mb-5 font-bold leading-[1.1] tracking-tight">
-              This route has no{' '}
-              <span className="text-accent-500">reasoning trace</span>
+              This page does{' '}
+              <span className="text-accent-500">not exist</span>
             </h1>
           </Reveal>
 
           <Reveal immediate delay={0.12}>
             <p className="mx-auto mb-8 max-w-xl text-[15px] leading-relaxed text-white/70 sm:mb-10 sm:text-[17px]">
-              The page you asked for doesn&rsquo;t exist — it may have moved, or
-              the link may be out of date. Here is where everything else lives.
+              It may have moved, or the link may be out of date. Here is where everything else lives.
             </p>
           </Reveal>
 

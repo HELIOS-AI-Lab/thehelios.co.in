@@ -21,7 +21,7 @@ import {
 } from '@/lib/structured-data';
 
 const DESCRIPTION =
-  'Get in touch with HELIOS AI Labs. Whether you are a researcher looking to collaborate or a partner interested in our FinTech engine, we’re ready to talk.';
+  'Product questions, access requests or help with your HELIOS account: write to the team at HELIOS AI Labs.';
 
 // Native SVGs to replace the removed Lucide brand icons
 const LinkedInIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -44,8 +44,14 @@ const channels = [
     href: `mailto:${siteConfig.email}`,
   },
   {
+    icon: <Mail className="h-5 w-5" />,
+    label: 'Product support',
+    value: siteConfig.supportEmail,
+    href: `mailto:${siteConfig.supportEmail}`,
+  },
+  {
     icon: <MapPin className="h-5 w-5" />,
-    label: 'Visit us',
+    label: 'Registered address',
     value: `${siteConfig.address.locality}, ${siteConfig.address.region} ${siteConfig.address.postalCode}, India`,
   },
 ];
@@ -61,9 +67,9 @@ const jsonLd = buildJsonLd(
     mainEntity: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      email: siteConfig.email,
+      email: siteConfig.supportEmail,
       areaServed: 'IN',
-      availableLanguage: ['English', 'Hindi', 'Telugu'],
+      availableLanguage: ['English'],
     },
   },
   webPageSchema({
@@ -114,8 +120,8 @@ export default function ContactPage() {
               variants={fadeInUp}
               className="mb-10 max-w-md text-[16px] text-text-secondary sm:mb-12 sm:text-[18px]"
             >
-              Whether you are a researcher looking to collaborate or a partner
-              interested in our FinTech engine, we’re ready to talk.
+              Product questions, access requests or help with your HELIOS
+              account: write to us and we will reply by email.
             </motion.p>
 
             <div className="space-y-6 sm:space-y-8">
@@ -202,7 +208,7 @@ export default function ContactPage() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-success-500" />
                 </span>
                 <span className="text-[12px] font-bold uppercase tracking-widest text-text-tertiary">
-                  Our lab is active
+                  Replies by email
                 </span>
               </div>
 
@@ -215,28 +221,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Trust quote */}
-      <section className="relative overflow-hidden bg-primary-700 py-14 text-white sm:py-16 lg:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-grid-dark bg-grid mask-fade-edges"
-        />
-        <div className="relative mx-auto max-w-[1280px] px-4 text-center sm:px-6 lg:px-8">
-          <Reveal>
-            <p className="mb-5 font-mono text-[12px] uppercase tracking-[0.2em] text-accent-500 sm:mb-6 sm:text-[14px] sm:tracking-[0.3em]">
-              Operational protocol
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <blockquote className="mx-auto max-w-4xl">
-              <p className="text-fluid-quote font-bold leading-tight">
-                “Transparency is the foundation of intelligence. Every inquiry is
-                handled with technical rigour and professional punctuality.”
-              </p>
-            </blockquote>
-          </Reveal>
-        </div>
-      </section>
     </Layout>
   );
 }

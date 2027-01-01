@@ -102,8 +102,9 @@ export default function Footer() {
               HELIOS AI Labs
             </Link>
             <p className="text-text-secondary leading-relaxed max-w-[38ch] mb-6 text-[14px]">
-              Building the next generation of intelligent, explainable, and
-              self-evolving AI agents for Bharat and beyond.
+              Read-only portfolio tracking for Indian investors, with plain
+              answers about your own holdings. For education only, not
+              investment advice.
             </p>
             <div className="flex items-center gap-4">
               {socialLinks.map(({ label, href, Icon }) => (
@@ -127,17 +128,17 @@ export default function Footer() {
           {/* Links Col 1 (Spans 2 cols) */}
           <div className="md:col-span-2">
             <h2 className="text-[11px] font-bold text-text-primary uppercase tracking-widest mb-5">
-              Platform
+              Product
             </h2>
             <ul className="flex flex-col gap-3">
               <li>
-                <FooterLink href="/about">About us</FooterLink>
+                <FooterLink href="/product">HELIOS</FooterLink>
               </li>
               <li>
-                <FooterLink href="/product">HELIOS Buddy</FooterLink>
+                <FooterLink href="/product#features">Features</FooterLink>
               </li>
               <li>
-                <FooterLink href="/contact">Contact</FooterLink>
+                <FooterLink href="/product#security">Security</FooterLink>
               </li>
             </ul>
           </div>
@@ -145,20 +146,17 @@ export default function Footer() {
           {/* Links Col 2 (Spans 2 cols) */}
           <div className="md:col-span-2">
             <h2 className="text-[11px] font-bold text-text-primary uppercase tracking-widest mb-5">
-              Community
+              Company
             </h2>
             <ul className="flex flex-col gap-3">
               <li>
-                <FooterLink href="/students">Students</FooterLink>
+                <FooterLink href="/about">About</FooterLink>
               </li>
               <li>
-                <FooterLink href="/developers">Developers</FooterLink>
+                <FooterLink href="/careers">Careers</FooterLink>
               </li>
-              <li className="flex items-center gap-2 text-text-tertiary">
-                Research papers
-                <span className="rounded-full border border-border-default bg-surface-sunken px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
-                  Soon
-                </span>
+              <li>
+                <FooterLink href="/contact">Contact</FooterLink>
               </li>
             </ul>
           </div>
@@ -166,11 +164,10 @@ export default function Footer() {
           {/* Newsletter / Waitlist Col (Spans 4 cols) */}
           <div className="sm:col-span-2 md:col-span-4">
             <h2 className="text-[11px] font-bold text-text-primary uppercase tracking-widest mb-5">
-              Join the intelligence
+              Product updates
             </h2>
             <p className="text-text-secondary mb-4 text-[13px]">
-              Subscribe to get early access to our financial AI beta and research
-              updates.
+              New features and product news by email.
             </p>
 
             {subscribeState === 'done' ? (
@@ -200,12 +197,12 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={subscribeState === 'submitting'}
-                  className="h-10 px-4 shrink-0 bg-primary-700 text-white rounded text-[13px] font-semibold hover:bg-primary-600 active:bg-primary-800 active:scale-[0.97] disabled:opacity-70 transition-all duration-150 ease-standard flex items-center justify-center gap-1.5 min-w-[72px]"
+                  className="h-10 px-4 shrink-0 bg-primary-700 text-white rounded text-[13px] font-semibold hover:bg-primary-600 active:bg-primary-800 active:scale-[0.97] disabled:opacity-70 transition-all duration-150 ease-standard flex items-center justify-center gap-1.5 min-w-[96px]"
                 >
                   {subscribeState === 'submitting' ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    'Join'
+                    'Subscribe'
                   )}
                 </button>
                 <Honeypot />
@@ -220,7 +217,7 @@ export default function Footer() {
             <div className="mt-8 pt-6 border-t border-border-subtle">
               <address className="not-italic text-text-secondary flex flex-col gap-1 text-[12px]">
                 <span className="font-semibold text-text-primary">
-                  HELIOS AI Labs
+                  {siteConfig.legalName}
                 </span>
                 <span>
                   {siteConfig.address.locality}, {siteConfig.address.region}{' '}
@@ -240,7 +237,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-border-default text-[12px] text-text-tertiary">
           <p className="text-center md:text-left">
-            Copyright &copy; {currentYear} {siteConfig.name}. All rights reserved.
+            Copyright &copy; {currentYear} {siteConfig.legalName}. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-medium">
             <Link
@@ -253,7 +250,7 @@ export default function Footer() {
               href="/terms"
               className="hover:text-text-primary transition-colors"
             >
-              Terms of Service
+              Terms of Use
             </Link>
             <Link
               href="/cookies"

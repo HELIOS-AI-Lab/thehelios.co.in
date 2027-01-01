@@ -12,18 +12,18 @@ import {
 } from '@/lib/structured-data';
 
 const DESCRIPTION =
-  'Terms of service and financial disclaimers for HELIOS AI Labs, including acceptable use, intellectual property and limitation of liability.';
+  'Terms of use and financial disclaimers for HELIOS AI Labs, including acceptable use, intellectual property and limitation of liability.';
 
 const jsonLd = buildJsonLd(
   organizationSchema(),
   webPageSchema({
     path: '/terms',
-    title: 'Terms of Service',
+    title: 'Terms of Use',
     description: DESCRIPTION,
   }),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Terms of Service', path: '/terms' },
+    { name: 'Terms of Use', path: '/terms' },
   ])
 );
 
@@ -31,7 +31,7 @@ export default function TermsPage() {
   return (
     <>
       <Seo
-        title="Terms of Service"
+        title="Terms of Use"
         description={DESCRIPTION}
         path="/terms"
         type="article"
@@ -41,9 +41,9 @@ export default function TermsPage() {
       <LegalLayout
         eyebrow="Legal Agreement"
         icon={<Scale className="h-4 w-4" />}
-        title="Terms of Service"
-        effectiveDate="1 April 2026"
-        effectiveDateISO="2026-04-01"
+        title="Terms of Use"
+        effectiveDate="1 January 2027"
+        effectiveDateISO="2027-01-01"
       >
         <LegalSection
           title="Financial disclaimer"
@@ -51,24 +51,24 @@ export default function TermsPage() {
           className="rounded-lg border border-warning-500/20 bg-warning-500/10 p-6"
         >
           <p className="text-[14px] text-primary-800">
-            HELIOS AI Labs provides AI-powered analytical tools, reinforcement
-            learning projections, and behavioural nudges.{' '}
+            HELIOS is a portfolio analysis and education tool. It has read-only
+            access to the accounts you connect and cannot place, change or cancel
+            orders.{' '}
             <strong>We are not a SEBI-registered financial advisor.</strong> All
-            investment tracking, SIP modelling, and risk assessments are for
-            informational and educational purposes. You assume full
-            responsibility for your financial decisions and wealth creation
-            strategies.
+            figures, explanations, projections and paper-trading results are for
+            information and education only, and can be wrong. Nothing in HELIOS is
+            a recommendation to buy or sell. You are responsible for your
+            investment decisions.
           </p>
         </LegalSection>
 
         <LegalSection title="1. Agreement and platform access">
           <p>
-            By accessing the HELIOS AI Wealth Engine, you agree to be bound by
-            these Terms. The platform is operated by {siteConfig.legalName},
+            By accessing HELIOS, you agree to be bound by
+            these Terms. HELIOS is operated by {siteConfig.legalName},
             registered in {siteConfig.address.locality},{' '}
-            {siteConfig.address.region}. You agree to use the platform solely for
-            its intended purpose: intelligent, human-centric financial tracking
-            and education.
+            {siteConfig.address.region}. You agree to use HELIOS only for
+            tracking and learning about your own portfolio.
           </p>
         </LegalSection>
 
@@ -76,27 +76,25 @@ export default function TermsPage() {
           <p className="mb-4">You are strictly prohibited from:</p>
           <ul className="list-disc space-y-2 pl-5 text-[14px]">
             <li>
-              Reverse-engineering our local language LLMs or reinforcement
-              learning architectures.
+              Reverse-engineering HELIOS software or models.
             </li>
             <li>
-              Conducting unauthorised port scanning or penetration testing
-              against our AWS or Azure instances.
+              Testing or attacking the security of HELIOS systems without our
+              written permission.
             </li>
             <li>
-              Attempting to manipulate the vector stores or prompt-inject the
-              explainable AI agents.
+              Trying to manipulate the AI assistant or to reach another
+              user&rsquo;s data.
             </li>
           </ul>
         </LegalSection>
 
         <LegalSection title="3. Intellectual property">
           <p>
-            All software, architectures, visual designs, and algorithmic models —
-            including but not limited to the HELIOS Buddy platform and DockX
-            integrations — are the exclusive intellectual property of{' '}
+            The HELIOS software, designs and models are the intellectual property
+            of{' '}
             {siteConfig.legalName}. You are granted a limited, non-exclusive
-            licence to use the interface for personal wealth management.
+            licence to use HELIOS for your personal portfolio.
           </p>
         </LegalSection>
 
@@ -104,9 +102,8 @@ export default function TermsPage() {
           <p>
             {siteConfig.legalName} shall not be liable for any direct, indirect,
             incidental, or consequential damages resulting from market
-            volatility, system downtime, AI hallucination, or misinterpretation
-            of the explainable UX. The system uses hard-coded safety rails, but
-            financial markets carry inherent risk.
+            movements, downtime, or errors in data or AI-generated explanations.
+            Investments in securities are subject to market risks.
           </p>
         </LegalSection>
 
@@ -122,7 +119,7 @@ export default function TermsPage() {
             >
               {siteConfig.email}
             </a>{' '}
-            and we will respond in line with our operational protocol.
+            and we will reply by email.
           </p>
         </LegalSection>
       </LegalLayout>

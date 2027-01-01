@@ -29,6 +29,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Students is hidden (page kept in Git history); Developers became Careers.
+  async redirects() {
+    return [
+      { source: "/students", destination: "/", permanent: false },
+      { source: "/developers", destination: "/careers", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

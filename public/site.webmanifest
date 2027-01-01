@@ -1,14 +1,14 @@
 {
   "name": "HELIOS AI Labs",
   "short_name": "HELIOS",
-  "description": "Explainable, self-evolving AI agents for finance, education and public systems.",
+  "description": "Read-only portfolio tracking for Indian investors, with plain answers about your own holdings.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#131921",
   "theme_color": "#131921",
   "orientation": "portrait-primary",
-  "categories": ["finance", "education", "productivity"],
+  "categories": ["finance", "productivity"],
   "lang": "en-IN",
   "icons": [
     {

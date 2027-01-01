@@ -7,12 +7,14 @@ import { useRouter } from 'next/router';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EASE_STANDARD } from '@/lib/motion';
+import { siteConfig } from '@/lib/site';
 
 const navLinks = [
-  { name: 'About us', href: '/about' },
-  { name: 'Learn more', href: '/product' },
-  { name: 'Students', href: '/students' },
-  { name: 'Developers', href: '/developers' },
+  { name: 'Product', href: '/product' },
+  { name: 'Features', href: '/product#features' },
+  { name: 'Security', href: '/product#security' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' },
 ];
 
 export default function Navbar() {
@@ -144,7 +146,7 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4">
           <Link
-            href="/contact"
+            href={siteConfig.product.url}
             className="group relative inline-flex items-center justify-center gap-1.5 h-8 px-4 text-[13px] font-semibold bg-accent-500 text-primary-700 rounded transition-all duration-150 ease-standard overflow-hidden hover:bg-accent-400 hover:shadow-accent active:scale-[0.97]"
           >
             {/* Light sweeps across the button on hover */}
@@ -152,7 +154,7 @@ export default function Navbar() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-standard group-hover:translate-x-full"
             />
-            <span className="relative">Get in touch</span>
+            <span className="relative">Open app</span>
             <ArrowRight
               className="relative w-3.5 h-3.5 transition-transform duration-200 ease-standard group-hover:translate-x-0.5"
               strokeWidth={2.5}
@@ -238,11 +240,11 @@ export default function Navbar() {
                 className="mt-4 pt-4 border-t border-white/10"
               >
                 <Link
-                  href="/contact"
+                  href={siteConfig.product.url}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-1.5 h-10 w-full text-[14px] font-semibold bg-accent-500 text-primary-700 rounded hover:bg-accent-400 active:bg-accent-600 transition-colors"
                 >
-                  Get in touch
+                  Open app
                 </Link>
               </motion.div>
             </motion.nav>

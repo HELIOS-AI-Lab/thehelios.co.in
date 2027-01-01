@@ -20,13 +20,13 @@ const categories = [
     icon: <Settings className="h-6 w-6 text-accent-500" />,
     title: 'Essential and security',
     description:
-      'Strictly necessary for platform operation. This includes JWT tokens for secure authentication, preventing CSRF attacks, and maintaining active sessions while you interact with your financial portfolio.',
+      'Needed to sign you in, keep your session active and protect forms against misuse.',
   },
   {
     icon: <Activity className="h-6 w-6 text-link-500" />,
-    title: 'Agent context and preferences',
+    title: 'Preferences',
     description:
-      'We use local storage to cache your preferred local language (for example Hindi or Telugu) and temporary conversational context, so our GPT-based agents respond rapidly without excessive server round-trips.',
+      'Local storage remembers choices you make in the browser, such as your answer to the cookie banner.',
   },
 ];
 
@@ -55,18 +55,16 @@ export default function CookiesPage() {
       />
 
       <LegalLayout
-        eyebrow="Tracking Protocol"
+        eyebrow="Cookies"
         icon={<Cookie className="h-4 w-4" />}
         title="Cookie Policy"
-        effectiveDate="1 April 2026"
-        effectiveDateISO="2026-04-01"
+        effectiveDate="1 January 2027"
+        effectiveDateISO="2027-01-01"
       >
         <LegalSection>
           <p className="text-[16px] font-medium text-primary-800">
-            To provide a seamless, culturally adapted, and secure AI companion,
-            HELIOS AI Labs uses cookies and local storage mechanisms. This policy
-            outlines what we track and why it is necessary for our intelligent
-            agents to function.
+            HELIOS uses cookies and your browser&rsquo;s local storage. This page
+            explains what is stored and why.
           </p>
         </LegalSection>
 
@@ -108,16 +106,12 @@ export default function CookiesPage() {
           <p className="mb-4">
             You can control cookie settings directly through your browser.
             However, please be aware that disabling{' '}
-            <strong>essential cookies</strong> will prevent you from logging in
-            to the HELIOS dashboard, and clearing{' '}
-            <strong>agent context</strong> will reset your active chat session
-            with the AI companion.
+            <strong>essential cookies</strong> will prevent you from signing in
+            to HELIOS.
           </p>
           <p>
             By choosing &ldquo;Accept&rdquo; on our cookie banner, you consent to
-            the aggregation of generalised, anonymised usage metrics, which help
-            our engineering team improve the experience for Bharat&rsquo;s
-            demographics. Choosing &ldquo;Decline&rdquo; keeps only the cookies
+            anonymous usage statistics, which help us improve the website. Choosing &ldquo;Decline&rdquo; keeps only the cookies
             that are strictly necessary.
           </p>
         </LegalSection>

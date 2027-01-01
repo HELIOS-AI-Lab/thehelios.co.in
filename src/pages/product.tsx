@@ -1,26 +1,23 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
-  Bot,
-  LineChart,
-  HeartHandshake,
-  CheckCircle2,
   ArrowRight,
-  Database,
-  Cpu,
-  Languages,
-  ShieldCheck,
+  Bell,
+  CheckCircle2,
+  FileText,
+  Layers,
+  LineChart,
+  MessageSquareText,
+  Calculator,
 } from 'lucide-react';
 
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
 import { HeroSection } from '@/components/ui/HeroSection';
-import { SpotlightCard } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import SectionHeading from '@/components/ui/SectionHeading';
-import { Reveal, RevealText } from '@/components/ui/Reveal';
-import NeuralNetwork from '@/components/visuals/NeuralNetwork';
-import { fadeInUp, riseIn, staggerContainer, VIEWPORT_ONCE } from '@/lib/motion';
+import ClosingCta from '@/components/shared/ClosingCta';
+import { FeatureGrid, FeatureItem } from '@/components/ui/FeatureGrid';
+import { RevealText } from '@/components/ui/Reveal';
 import { siteConfig } from '@/lib/site';
 import {
   breadcrumbSchema,
@@ -30,109 +27,89 @@ import {
   webPageSchema,
 } from '@/lib/structured-data';
 
+const TITLE = 'HELIOS portfolio app: features and security';
 const DESCRIPTION =
-  "Bharat's Open AI Wealth Engine. HELIOS is an evolving AI-powered ecosystem designed to help Bharat's people think, invest, and grow — intelligently.";
+  'Connect Zerodha, Upstox, Angel One, Fyers, ICICI Direct or Groww read-only, or upload a CAS statement. HELIOS shows and explains your portfolio.';
 
-const capabilities = [
+// Only capabilities that are live in the app.
+const features = [
   {
-    icon: <Bot className="h-4 w-4" />,
-    title: 'AI intelligence',
-    summary:
-      'HELIOS is an AI-powered, multilingual investment assistant built specifically for Bharat’s unique linguistic and cultural landscape.',
-    points: [
-      'GPT-based explainable agents',
-      'Local language voice and chat interfaces',
-      'Real-time market reasoning and logic',
-    ],
+    icon: <Layers className="h-5 w-5" />,
+    title: 'All accounts together',
+    description:
+      'Zerodha Kite, Upstox, Angel One, Fyers, ICICI Direct and Groww in one portfolio.',
   },
   {
-    icon: <LineChart className="h-4 w-4" />,
-    title: 'Financial analytics',
-    summary:
-      'Combines AI data crunching with human support to guide users through personalised, goal-based portfolios.',
-    points: [
-      'Automated portfolio tracking and rebalancing',
-      'Advanced risk and SIP modelling',
-      'Goal-based plans with strict safety rails',
-    ],
+    icon: <FileText className="h-5 w-5" />,
+    title: 'CAS statement upload',
+    description:
+      'Add mutual funds and demat holdings from your Consolidated Account Statement.',
   },
   {
-    icon: <HeartHandshake className="h-4 w-4" />,
-    title: 'Behavioral nudging',
-    summary:
-      'Built-in education, SIP nudges, rebalancing alerts, and emotion-aware flows that drive long-term financial continuity.',
-    points: [
-      'Emotion-aware SIP nudges',
-      'Frictionless, low-cost plans (₹50 starter)',
-      'Deep cultural adaptation for Bharat',
-    ],
+    icon: <MessageSquareText className="h-5 w-5" />,
+    title: 'Ask CIO',
+    description:
+      'An AI assistant that explains your own figures in plain language. It does not tell you what to buy or sell.',
+  },
+  {
+    icon: <LineChart className="h-5 w-5" />,
+    title: 'What-if and paper trading',
+    description: 'Try an idea with simulated money before you act on it.',
+  },
+  {
+    icon: <Bell className="h-5 w-5" />,
+    title: 'Alerts',
+    description:
+      'Get told when something in your portfolio crosses a level you set.',
+  },
+  {
+    icon: <Calculator className="h-5 w-5" />,
+    title: 'Free calculators and guides',
+    description:
+      'Brokerage, tax and savings calculators, with short guides for Indian investors.',
   },
 ];
 
-const techStack = [
-  {
-    icon: <Cpu className="h-6 w-6" />,
-    title: 'Reinforcement learning',
-    description:
-      'Self-evolving algorithms that optimise for long-term portfolio health.',
-  },
-  {
-    icon: <Languages className="h-6 w-6" />,
-    title: 'Local NLP models',
-    description:
-      'Custom-trained LLMs that understand nuance in regional languages.',
-  },
-  {
-    icon: <Database className="h-6 w-6" />,
-    title: 'Data visuals',
-    description:
-      'Translating complex market data into simple, actionable visual insights.',
-  },
-  {
-    icon: <ShieldCheck className="h-6 w-6" />,
-    title: 'Safety and guardrails',
-    description:
-      'Hard-coded risk thresholds that protect wealth from market volatility.',
-  },
+const steps = [
+  ['Request access', 'HELIOS is invite-only for now. Send your name and email in the app.'],
+  ['Connect an account', 'Link a broker with read-only access, or upload a CAS statement.'],
+  ['Read and ask', 'See what changed and why, and ask about any figure.'],
+];
+
+const security = [
+  'Read-only access: HELIOS cannot place, change or cancel an order.',
+  'Broker tokens are encrypted on our servers and are never sent to your browser.',
+  'Every request is checked, so each person sees only their own accounts.',
+  'You can download your data or close your account at any time.',
 ];
 
 const jsonLd = buildJsonLd(
   organizationSchema(),
   softwareApplicationSchema(),
-  webPageSchema({
-    path: '/product',
-    title: 'HELIOS Buddy | Your AI Financial Companion',
-    description: DESCRIPTION,
-  }),
+  webPageSchema({ path: '/product', title: TITLE, description: DESCRIPTION }),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'HELIOS Buddy', path: '/product' },
+    { name: 'Product', path: '/product' },
   ])
 );
 
 export default function ProductPage() {
   return (
     <Layout>
-      <Seo
-        title="HELIOS Buddy — Your AI Financial Companion"
-        description={DESCRIPTION}
-        path="/product"
-        jsonLd={jsonLd}
-      />
+      <Seo title={TITLE} description={DESCRIPTION} path="/product" jsonLd={jsonLd} />
 
-      {/* Hero */}
       <HeroSection
         theme="light"
         alignment="center"
-        badge="Bharat’s Open AI Wealth Engine"
+        badge="HELIOS"
         title={
           <>
-            <RevealText text="Your local, trusted" />
+            <RevealText text="Every account." />
             <br />
-            <RevealText text="AI financial buddy" className="text-accent-700" />
+            <RevealText text="One clear view." className="text-accent-700" />
           </>
         }
-        subtitle="HELIOS is more than an app. It’s an evolving AI-powered ecosystem designed to help Bharat’s people think, invest, and grow — intelligently. We bring together reinforcement learning, financial literacy, and local language AI to make wealth creation accessible to all."
+        subtitle="HELIOS is a web app that reads your broker accounts and statements, shows them as one portfolio, and explains what moved and why."
         primaryAction={
           <ButtonLink
             href={siteConfig.product.url}
@@ -140,212 +117,85 @@ export default function ProductPage() {
             size="lg"
             trailingIcon={<ArrowRight className="h-4 w-4" />}
           >
-            Get early access
+            Open HELIOS
           </ButtonLink>
         }
         secondaryAction={
           <ButtonLink href="/contact" variant="secondary" size="lg">
-            Talk to the team
+            Ask a question
           </ButtonLink>
         }
       />
 
-      {/* Manifesto quote */}
-      <section className="border-b border-border-default bg-surface-sunken py-12 sm:py-14 lg:py-16">
-        <div className="mx-auto max-w-[820px] px-4 text-center sm:px-6">
-          <Reveal>
-            <blockquote className="relative">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 font-serif text-[64px] leading-none text-accent-500/15 sm:-top-8 sm:text-[96px]"
-              >
-                &ldquo;
-              </span>
-              <p className="relative text-[19px] font-bold leading-snug text-primary-700 sm:text-[24px] md:text-[28px]">
-                We’re not just building a product. We’re training a generation of
-                confident, culturally aware, AI-powered investors.
-              </p>
-            </blockquote>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Core capabilities */}
-      <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <section
+        id="features"
+        className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      >
         <SectionHeading
-          eyebrow="The product"
-          title="Core capabilities"
-          description="Engineered for Bharat. Combining deep technical rigour with frictionless, human-centred design."
+          eyebrow="Features"
+          title="What you can do with HELIOS"
           align="center"
           className="mb-10 sm:mb-12 lg:mb-16"
         />
-
-        <motion.div
-          variants={staggerContainer(0.12)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
-        >
-          {capabilities.map((capability) => (
-            <motion.div key={capability.title} variants={riseIn}>
-              <SpotlightCard className="flex h-full flex-col" tilt={4}>
-                <div className="flex items-center gap-3 rounded-t-xl border-b border-border-subtle bg-neutral-50 p-4">
-                  <span className="flex h-8 w-8 items-center justify-center rounded bg-primary-100 text-primary-700">
-                    {capability.icon}
-                  </span>
-                  <h3 className="text-[16px] font-bold sm:text-[18px]">
-                    {capability.title}
-                  </h3>
-                </div>
-
-                <div className="flex flex-1 flex-col gap-5 p-5 sm:gap-6">
-                  <p className="text-[14px] text-text-secondary">
-                    {capability.summary}
-                  </p>
-                  <ul className="mt-auto space-y-3">
-                    {capability.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2 text-[13px] font-medium text-text-primary"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-500" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </SpotlightCard>
-            </motion.div>
+        <FeatureGrid columns={3}>
+          {features.map((feature) => (
+            <FeatureItem key={feature.title} {...feature} />
           ))}
-        </motion.div>
+        </FeatureGrid>
       </section>
 
-      {/* How it works */}
-      <section className="relative overflow-hidden bg-primary-700 py-16 text-white sm:py-20 lg:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-grid-dark bg-grid mask-fade-edges"
-        />
-
-        <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeading
-                eyebrow="Architecture"
-                title="How HELIOS works"
-                description="We combine cutting-edge technology to deliver trustworthy intelligence for everyday people. The AI doesn’t just predict — it reflects, adapts, and aligns with your life goals."
-                inverse
-                className="mb-6"
-              />
-
-              <Reveal delay={0.1}>
-                <p className="mb-6 text-[15px] leading-relaxed text-white/70 sm:mb-8 sm:text-[16px]">
-                  The future isn’t just coded. It’s felt. HELIOS is AI with a
-                  human heartbeat: explaining itself clearly, and helping you act
-                  wisely.
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.16}>
-                <ButtonLink
-                  href="/about"
-                  variant="primary"
-                  trailingIcon={<ArrowRight className="h-4 w-4" />}
-                >
-                  About the lab
-                </ButtonLink>
-              </Reveal>
-            </div>
-
-            <Reveal variants={riseIn}>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur-sm sm:p-4">
-                <div className="mb-3 flex items-center gap-2 px-2">
-                  <span className="h-2 w-2 rounded-full bg-accent-500" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
-                    Reasoning pipeline
-                  </span>
-                </div>
-                <div className="aspect-[4/3] w-full">
-                  <NeuralNetwork inverse />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Tech stack */}
-          <motion.div
-            variants={staggerContainer(0.08)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-            className="mt-12 grid gap-4 sm:grid-cols-2 sm:mt-16 lg:mt-20 lg:grid-cols-4"
-          >
-            {techStack.map((tech) => (
-              <motion.div
-                key={tech.title}
-                variants={riseIn}
-                whileHover={{ y: -6 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-                className="group relative h-full overflow-hidden rounded-xl border border-white/10 bg-white/5 p-5 transition-colors duration-300 hover:border-accent-500/40 hover:bg-white/10 sm:p-6"
+      <section className="border-y border-border-subtle bg-surface-sunken py-16 sm:py-20">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="How it works"
+            title="From sign-up to your first answer"
+            className="mb-10"
+          />
+          <ol className="grid gap-6 md:grid-cols-3">
+            {steps.map(([title, text], i) => (
+              <li
+                key={title}
+                className="rounded-xl border border-border-default bg-surface-card p-6"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-accent-500 to-transparent transition-transform duration-500 ease-standard group-hover:scale-x-100"
-                />
-                <span className="mb-4 inline-flex text-accent-500 transition-transform duration-300 ease-spring group-hover:-rotate-6 group-hover:scale-110">
-                  {tech.icon}
+                <span className="text-[13px] font-bold text-accent-700">
+                  Step {i + 1}
                 </span>
-                <h3 className="mb-1 text-[15px] font-bold">{tech.title}</h3>
-                <p className="text-[13px] leading-relaxed text-white/60">
-                  {tech.description}
+                <h3 className="mb-2 mt-1 text-[18px] font-bold">{title}</h3>
+                <p className="text-[14px] leading-relaxed text-text-secondary">
+                  {text}
                 </p>
-              </motion.div>
+              </li>
             ))}
-          </motion.div>
+          </ol>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <Reveal variants={riseIn}>
-          <h2 className="text-fluid-title mb-5 font-bold text-primary-700 sm:mb-6">
-            Ready to empower your financial journey?
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-[15px] text-text-secondary sm:mb-10 sm:text-[16px]">
-            Join the waitlist to be among the first to experience Bharat’s most
-            intelligent financial companion.
-          </p>
-          <motion.div
-            variants={staggerContainer(0.08)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-            className="mx-auto flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center sm:gap-4 [&>*]:w-full sm:[&>*]:w-auto"
-          >
-            <motion.div variants={fadeInUp}>
-              <ButtonLink
-                href="/contact"
-                variant="primary"
-                size="lg"
-                className="w-full sm:w-auto"
+      <section id="security" className="bg-primary-700 py-16 text-white sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+          <SectionHeading
+            eyebrow="Security"
+            title="HELIOS can read. It can never trade."
+            description="There is no code in HELIOS that places an order, and an automated test stops the build if any appears."
+            inverse
+          />
+          <ul className="space-y-4">
+            {security.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-3 text-[15px] leading-relaxed text-white/80"
               >
-                Join the waitlist
-              </ButtonLink>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <ButtonLink
-                href="/about"
-                variant="secondary"
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                Learn about the labs
-              </ButtonLink>
-            </motion.div>
-          </motion.div>
-        </Reveal>
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-accent-500"
+                />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
+
+      <ClosingCta />
     </Layout>
   );
 }

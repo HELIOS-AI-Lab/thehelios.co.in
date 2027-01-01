@@ -118,7 +118,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     .filter(Boolean)
     .join('\n');
 
-  const from = process.env.CONTACT_FROM || 'HELIOS Website <forms@thehelios.co.in>';
+  const from = process.env.CONTACT_FROM || 'HELIOS Website <no-reply@mail.heliosailabs.com>';
   const team = (process.env.CONTACT_TO || siteConfig.email).split(',').map((s) => s.trim());
 
   // 1. The team notification is the one that must succeed.
@@ -149,7 +149,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   return res.status(200).json({ ok: true });
 }
 
-const SIGNOFF = '\n\nThe HELIOS team\nhttps://thehelios.co.in';
+const SIGNOFF = '\n\nThe HELIOS team\nhttps://heliosailabs.com';
 const CONFIRM: Record<Kind, { subject: string; text: string }> = {
   contact: {
     subject: 'We received your message - HELIOS',

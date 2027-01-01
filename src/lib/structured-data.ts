@@ -32,14 +32,7 @@ export function organizationSchema() {
       siteConfig.socials.x,
       siteConfig.socials.github,
     ],
-    knowsAbout: [
-      'Reinforcement Learning',
-      'Explainable AI',
-      'Generative AI',
-      'MLOps',
-      'Financial Technology',
-      'Large Language Models',
-    ],
+    knowsAbout: ['Portfolio tracking', 'Financial technology', 'Explainable AI'],
   };
 }
 
@@ -88,30 +81,13 @@ export function breadcrumbSchema(trail: { name: string; path: string }[]) {
 export function softwareApplicationSchema() {
   return {
     '@type': 'SoftwareApplication',
-    name: 'HELIOS Buddy',
+    name: 'HELIOS',
     applicationCategory: 'FinanceApplication',
-    operatingSystem: 'Web, Android, iOS',
+    operatingSystem: 'Web',
     description:
-      'A multilingual, AI-powered investment companion that combines reinforcement learning, financial literacy and local language AI to make wealth creation accessible across Bharat.',
-    url: absoluteUrl('/product'),
+      'Read-only portfolio tracker for Indian broker accounts and CAS statements, with plain-language explanations.',
+    url: siteConfig.product.url,
     publisher: { '@id': ORG_ID },
-    offers: {
-      '@type': 'Offer',
-      price: '50',
-      priceCurrency: 'INR',
-      description: 'Frictionless, low-cost investment plans starting at ₹50.',
-    },
-  };
-}
-
-export function jobPostingCollectionSchema() {
-  return {
-    '@type': 'CollectionPage',
-    name: 'HELIOS Student Fellowship',
-    description:
-      'An elite fellowship for undergraduate and graduate students to work on frontier AI problems in finance, healthcare and deep tech.',
-    url: absoluteUrl('/students'),
-    about: { '@id': ORG_ID },
   };
 }
 
