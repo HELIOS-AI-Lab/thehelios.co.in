@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
@@ -42,7 +42,17 @@ export default function CookieBanner() {
   const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [dismissed, setDismissed] = useState(false);
 
-  const isVisible = stored === '' && !dismissed;
+  // Not over the first screen: it comes once the visitor has scrolled half a screen down
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      if (window.scrollY > window.innerHeight / 2) setScrolled(true);
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, []);
+
+  const isVisible = stored === '' && scrolled && !dismissed;
 
   const dismiss = () => {
     try {
@@ -59,7 +69,6 @@ export default function CookieBanner() {
         <motion.div
           role="region"
           aria-label="Cookie notice"
-          data-cookie-notice
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}

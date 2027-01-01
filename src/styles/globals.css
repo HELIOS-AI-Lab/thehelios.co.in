@@ -81,7 +81,14 @@
     color: #131921;
   }
 
-  /* Subtle branded scrollbar on the desktop shell */
+  /* The page scrolls without a visible bar; inner scroll areas keep a thin one */
+  html {
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
   @media (pointer: fine) {
     * {
       scrollbar-width: thin;
@@ -113,11 +120,6 @@
     transform: translateZ(0);
     backface-visibility: hidden;
   }
-}
-
-/* The cookie notice waits until the home page opening is over */
-html[data-intro] [data-cookie-notice] {
-  visibility: hidden;
 }
 
 /*
