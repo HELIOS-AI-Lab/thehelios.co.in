@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { LayoutGroup, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { LayoutGroup, motion, useInView } from 'framer-motion';
 import { HOLDINGS, SOURCES, TODAY, TOTAL, change, rupees } from '@/lib/sample';
 
 type Holding = (typeof HOLDINGS)[number];
@@ -24,19 +24,23 @@ function Row({ holding, merged }: { holding: Holding; merged: boolean }) {
 
 /**
  * The product in one movement: holdings leave their separate accounts and
- * settle into one portfolio. Plays once on load; the button replays it.
+ * settle into one portfolio. Plays once when it comes into view; the button replays it.
  */
 export default function MergeDemo() {
   const [merged, setMerged] = useState(false);
 
+  const box = useRef<HTMLDivElement>(null);
+  const inView = useInView(box, { once: true, amount: 0.5 });
+
   useEffect(() => {
-    const timer = setTimeout(() => setMerged(true), 1500);
+    if (!inView) return;
+    const timer = setTimeout(() => setMerged(true), 1000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [inView]);
 
   return (
     <LayoutGroup>
-      <div className="text-text-primary">
+      <div ref={box} className="text-text-primary">
         <div className="min-h-[440px]">
           {merged ? (
             <div className="rounded-2xl bg-accent-100 p-4 sm:p-5">

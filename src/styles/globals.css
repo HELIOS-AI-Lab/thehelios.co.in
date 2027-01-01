@@ -115,6 +115,11 @@
   }
 }
 
+/* The cookie notice waits until the home page opening is over */
+html[data-intro] [data-cookie-notice] {
+  visibility: hidden;
+}
+
 /*
  * Motion is opt-in. Anyone who has asked their OS to reduce motion gets the
  * finished state immediately instead of the transition, and the smooth-scroll

@@ -16,6 +16,7 @@ export const siteConfig = {
   founded: '2026-05-18',
   email: 'contact@heliosailabs.com',
   supportEmail: 'support@heliosailabs.com',
+  securityEmail: 'security@heliosailabs.com',
   privacyEmail: 'privacy@heliosailabs.com',
   ogImage: '/og-image.png',
   address: {
@@ -46,6 +47,8 @@ export const siteConfig = {
 export const siteRoutes = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/product', priority: 0.9, changefreq: 'weekly' },
+  { path: '/features', priority: 0.9, changefreq: 'weekly' },
+  { path: '/security', priority: 0.8, changefreq: 'monthly' },
   { path: '/reports', priority: 0.8, changefreq: 'monthly' },
   { path: '/about', priority: 0.8, changefreq: 'monthly' },
   { path: '/careers', priority: 0.5, changefreq: 'monthly' },

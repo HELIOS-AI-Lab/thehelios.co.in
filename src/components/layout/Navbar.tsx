@@ -1,37 +1,28 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EASE_STANDARD } from '@/lib/motion';
-import { siteConfig } from '@/lib/site';
+import AppLink from './AppLink';
+import Brand from './Brand';
 
 const navLinks = [
   { name: 'Product', href: '/product' },
-  { name: 'Features', href: '/product#features' },
+  { name: 'Features', href: '/features' },
   { name: 'Reports', href: '/reports' },
-  { name: 'Security', href: '/product#security' },
+  { name: 'Security', href: '/security' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ];
-
-const noSubscribe = () => () => {};
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const pathname = router.pathname;
-
-  // The #hash is unknown on the server, so use it only after hydration.
-  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const current =
-    hydrated && navLinks.some((link) => link.href === router.asPath)
-      ? router.asPath
-      : pathname;
 
   // One underline for the whole menu: it slides to the active link, and fades
   // on pages that have none. The observer also covers font loading and resizing.
@@ -56,7 +47,7 @@ export default function Navbar() {
     const observer = new ResizeObserver(place);
     observer.observe(nav);
     return () => observer.disconnect();
-  }, [current]);
+  }, [pathname]);
 
   // Detect scroll for dynamic header styling.
   // Reads are batched into a rAF and the listener is passive, so scrolling
@@ -112,51 +103,32 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-standard border-b ${
         scrolled
-          ? 'h-14 bg-primary-700/85 backdrop-blur-xl border-white/10 shadow-8'
-          : 'h-16 bg-primary-700 border-transparent'
+          ? 'h-16 bg-primary-700/95 backdrop-blur-md border-white/10'
+          : 'h-[72px] bg-primary-700 border-transparent'
       } text-white`}
     >
-      <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto">
+      <div className="mx-auto grid h-full max-w-[1200px] grid-cols-[1fr_auto] items-center gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
 
-        {/* Brand with Next.js Image */}
-        <Link
-          href="/"
-          className="flex items-center gap-3 font-bold text-[17px] tracking-tight group"
-        >
-          <div className="h-8 w-8 overflow-hidden rounded">
-            <Image
-              src="/assets/helios-ai-logo-256.png"
-              alt="HELIOS AI Labs"
-              width={256}
-              height={256}
-              sizes="32px"
-              className="object-contain h-full w-full"
-              priority
-            />
-          </div>
-          <span>
-            HELIOS AI Labs
-          </span>
-        </Link>
+        <Brand priority />
 
         {/* Desktop Navigation */}
         <nav
           ref={navRef}
           aria-label="Primary"
-          className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2"
+          className="relative flex items-center max-lg:hidden"
         >
           {navLinks.map((link) => {
-            const isActive = current === link.href;
+            const isActive = pathname === link.href;
             return (
               <Link
                 key={link.name}
                 data-active={isActive || undefined}
                 href={link.href}
                 aria-current={pathname === link.href ? 'page' : undefined}
-                className={`text-[15px] font-medium px-3.5 py-1.5 rounded-md transition-colors duration-300 ease-standard relative ${
+                className={`text-[15px] font-medium px-3.5 py-2.5 rounded-md transition-colors duration-200 ${
                   isActive
                     ? 'text-white'
-                    : 'text-white/70 hover:text-white hover:bg-white/5'
+                    : 'text-white/75 hover:text-white'
                 }`}
               >
                 {link.name}
@@ -167,23 +139,15 @@ export default function Navbar() {
             ref={barRef}
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-px origin-left bg-accent-500 duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]"
+            className="pointer-events-none absolute bottom-1 left-0 h-[2px] w-px origin-left bg-accent-500 duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]"
           />
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link
-            href={siteConfig.product.url}
-            className="group relative inline-flex items-center justify-center gap-1.5 h-10 px-4 text-[15px] font-semibold bg-accent-500 text-primary-700 rounded transition-all duration-150 ease-standard overflow-hidden hover:bg-accent-400 hover:shadow-accent active:scale-[0.97]"
-          >
-            Open app
-          </Link>
-        </div>
+        <AppLink className="justify-self-end max-lg:hidden" />
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden -mr-1 flex h-10 w-10 items-center justify-center text-white/80 hover:text-white hover:bg-white/10 rounded-md transition-colors"
+          className="lg:hidden -mr-2 flex h-11 w-11 items-center justify-center text-white/80 hover:text-white hover:bg-white/10 rounded-md transition-colors"
           onClick={() => setIsMobileMenuOpen((open) => !open)}
           aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isMobileMenuOpen}
@@ -214,11 +178,11 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.24, ease: EASE_STANDARD }}
-            className="md:hidden absolute top-full left-0 w-full max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain bg-primary-800/95 backdrop-blur-xl border-b border-white/10 shadow-8"
+            className="lg:hidden absolute top-full left-0 h-[calc(100dvh-4rem)] w-full overflow-y-auto overscroll-contain bg-primary-700"
           >
             <motion.nav
               aria-label="Mobile"
-              className="flex flex-col p-4 gap-1"
+              className="mx-auto flex max-w-[1200px] flex-col px-4 pb-10 pt-4 sm:px-6"
               initial="hidden"
               animate="visible"
               variants={{
@@ -240,10 +204,10 @@ export default function Navbar() {
                       href={link.href}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block text-[14px] font-medium px-4 py-3 rounded transition-colors ${
+                      className={`block border-b border-white/15 py-4 font-display text-[24px] font-bold leading-tight tracking-tight transition-colors ${
                         isActive
-                          ? 'bg-white/10 text-white border-l-2 border-accent-500'
-                          : 'text-white/80 hover:bg-white/5 hover:text-white border-l-2 border-transparent'
+                          ? 'text-accent-400'
+                          : 'text-white hover:text-accent-400'
                       }`}
                     >
                       {link.name}
@@ -256,15 +220,9 @@ export default function Navbar() {
                   hidden: { opacity: 0, y: 8 },
                   visible: { opacity: 1, y: 0 },
                 }}
-                className="mt-4 pt-4 border-t border-white/10"
+                className="mt-8"
               >
-                <Link
-                  href={siteConfig.product.url}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-1.5 h-10 w-full text-[14px] font-semibold bg-accent-500 text-primary-700 rounded hover:bg-accent-400 active:bg-accent-300 transition-colors"
-                >
-                  Open app
-                </Link>
+                <AppLink className="w-full" />
               </motion.div>
             </motion.nav>
           </motion.div>

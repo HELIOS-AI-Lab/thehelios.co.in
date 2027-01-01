@@ -1,10 +1,8 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
 import ClosingCta from '@/components/shared/ClosingCta';
-import AccessDiagram from '@/components/demos/AccessDiagram';
-import AlertDemo from '@/components/demos/AlertDemo';
-import FallDemo from '@/components/demos/FallDemo';
-import SectorDemo from '@/components/demos/SectorDemo';
 import AppScreens from '@/components/demos/AppScreens';
 import { ButtonLink } from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
@@ -17,45 +15,29 @@ import {
   webPageSchema,
 } from '@/lib/structured-data';
 
-const TITLE = 'HELIOS portfolio app: features and security';
+const TITLE = 'HELIOS portfolio app: how it works';
 const DESCRIPTION =
   'Connect Zerodha, Upstox, Angel One, Fyers, ICICI Direct or Groww read-only, or upload a CAS statement. HELIOS shows and explains your portfolio.';
 
-// Only capabilities that are live in the app.
-const features = [
+// The ids keep old /product#features and /product#security links working.
+const more = [
   {
-    title: 'All accounts together',
-    description:
-      'Zerodha Kite, Upstox, Angel One, Fyers, ICICI Direct and Groww in one portfolio.',
+    id: 'features',
+    href: '/features',
+    title: 'Features',
+    text: 'All accounts together, Ask CIO, what-if, alerts and free calculators.',
   },
   {
-    title: 'CAS statement upload',
-    description:
-      'Add mutual funds and demat holdings from your Consolidated Account Statement.',
+    id: 'security',
+    href: '/security',
+    title: 'Security',
+    text: 'Read-only access, encrypted broker tokens and control over your data.',
   },
   {
-    title: 'Ask CIO',
-    description:
-      'An AI assistant that explains your own figures in plain language. It does not tell you what to buy or sell.',
-  },
-  {
-    title: 'What-if and paper trading',
-    description: 'Try an idea with simulated money before you act on it.',
-  },
-  {
-    title: 'Statements and tax files',
-    description:
-      'A monthly statement, capital gains and a Schedule 112A file, as PDF or CSV.',
-  },
-  {
-    title: 'Alerts',
-    description:
-      'Get told when something in your portfolio crosses a level you set.',
-  },
-  {
-    title: 'Free calculators and guides',
-    description:
-      'Brokerage, tax and savings calculators, with short guides for Indian investors.',
+    id: 'reports',
+    href: '/reports',
+    title: 'Reports',
+    text: 'A monthly statement, capital gains and a Schedule 112A file.',
   },
 ];
 
@@ -63,13 +45,6 @@ const steps = [
   ['Request access', 'HELIOS is invite-only for now. Send your name and email in the app.'],
   ['Connect an account', 'Link a broker with read-only access, or upload a CAS statement.'],
   ['Read and ask', 'See what changed and why, and ask about any figure.'],
-];
-
-const security = [
-  'Read-only access: HELIOS cannot place, change or cancel an order.',
-  'Broker tokens are encrypted on our servers and are never sent to your browser.',
-  'Every request is checked, so each person sees only their own accounts.',
-  'You can download your data or close your account at any time.',
 ];
 
 const jsonLd = buildJsonLd(
@@ -98,40 +73,33 @@ export default function ProductPage() {
         </ButtonLink>
       </PageHeader>
 
-      <section id="features" className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <h2 className={`${H2} mb-12`}>What you can do with HELIOS</h2>
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <dl className="space-y-8">
-            {features.map((feature) => (
-              <div key={feature.title} className="sm:grid sm:grid-cols-[13rem_1fr] sm:gap-6">
-                <dt className="text-[18px] font-semibold leading-snug">{feature.title}</dt>
-                <dd className="mt-1 max-w-[48ch] text-[16px] leading-relaxed text-text-secondary sm:mt-0">
-                  {feature.description}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <AlertDemo />
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+      <section className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <h2 className={`${H2} mb-12`}>See it in the app</h2>
         <AppScreens />
       </section>
 
-      <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
-        <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-          <div>
-            <h2 className={`${H2} mb-10`}>How far it has fallen before</h2>
-            <FallDemo />
-          </div>
-          <div>
-            <h2 className={`${H2} mb-10`}>Where your money sits</h2>
-            <SectorDemo />
-          </div>
+      <section className="bg-primary-700 py-20 text-white lg:py-28">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <h2 className={`${H2} mb-10`}>Look closer</h2>
+          <ul className="border-t border-white/20">
+            {more.map(({ id, href, title, text }) => (
+              <li key={id} id={id} className="border-b border-white/20">
+                <Link
+                  href={href}
+                  className="group grid items-center gap-2 py-7 sm:grid-cols-[14rem_1fr_auto] sm:gap-8 lg:py-9"
+                >
+                  <span className="font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] font-bold leading-none tracking-tight">
+                    {title}
+                  </span>
+                  <span className="text-[17px] leading-relaxed text-white/80">{text}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-6 w-6 text-accent-500 transition-transform duration-300 ease-standard group-hover:translate-x-1.5 max-sm:hidden"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -151,20 +119,6 @@ export default function ProductPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section id="security" className="bg-primary-700 py-20 text-white lg:py-28">
-        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-          <div>
-            <h2 className={`${H2} mb-10`}>HELIOS can read. It can never trade.</h2>
-            <AccessDiagram />
-          </div>
-          <ul className="space-y-5 text-[17px] leading-relaxed text-white/85">
-            {security.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
         </div>
       </section>
 

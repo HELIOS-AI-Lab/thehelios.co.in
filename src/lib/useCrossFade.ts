@@ -12,8 +12,16 @@ export function useCrossFade<T extends HTMLElement>() {
 
   useEffect(() => {
     let layer: HTMLElement | undefined;
+    // On first load Next emits beforeHistoryChange alone, with no complete event to
+    // remove the copy again. Only a real page change starts with routeChangeStart.
+    let changing = false;
+    const start = () => {
+      changing = true;
+    };
 
     const freeze = () => {
+      if (!changing) return;
+      changing = false;
       layer?.remove();
       const page = ref.current;
       if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -39,12 +47,17 @@ export function useCrossFade<T extends HTMLElement>() {
         .finished.finally(() => old.remove());
     };
 
-    const drop = () => layer?.remove();
+    const drop = () => {
+      changing = false;
+      layer?.remove();
+    };
 
+    events.on('routeChangeStart', start);
     events.on('beforeHistoryChange', freeze);
     events.on('routeChangeComplete', melt);
     events.on('routeChangeError', drop);
     return () => {
+      events.off('routeChangeStart', start);
       events.off('beforeHistoryChange', freeze);
       events.off('routeChangeComplete', melt);
       events.off('routeChangeError', drop);

@@ -23,6 +23,11 @@ const categories = [
     description:
       'Local storage remembers choices you make in the browser, such as closing the cookie notice.',
   },
+  {
+    title: 'Home page opening',
+    description:
+      'This website notes that the opening animation has played, so it plays only once. The note is deleted when you close the tab.',
+  },
 ];
 
 const jsonLd = buildJsonLd(

@@ -59,6 +59,7 @@ export default function CookieBanner() {
         <motion.div
           role="region"
           aria-label="Cookie notice"
+          data-cookie-notice
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}

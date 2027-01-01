@@ -1,0 +1,41 @@
+/*
+ * The opening. <html data-intro> is "wait" from first paint (lib/intro.ts) until
+ * Hero.tsx sets "play". Without it the finished hero shows at once: no JS, reduced motion, second visit.
+ * The times match GATHER and OPEN in Hero.tsx.
+ */
+.caption {
+  display: none;
+}
+
+:global(html[data-intro='play']) .caption {
+  display: block;
+  animation: caption 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+:global(html[data-intro='play']) .caption1 { animation-delay: 0.1s; }
+:global(html[data-intro='play']) .caption2 { animation-delay: 1.75s; }
+
+.word {
+  display: inline-block;
+}
+:global(html[data-intro='wait']) :is(.word, .after) {
+  visibility: hidden;
+}
+:global(html[data-intro='play']) .word {
+  animation: word 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(3.35s + var(--i) * 0.11s) both;
+}
+:global(html[data-intro='play']) .after {
+  animation: after 0.6s cubic-bezier(0.16, 1, 0.3, 1) 4s both;
+}
+
+@keyframes caption {
+  0% { opacity: 0; filter: blur(10px); transform: translateY(0.35em); }
+  35%, 80% { opacity: 1; filter: blur(0); transform: none; }
+  100% { opacity: 0; filter: blur(6px); transform: translateY(-0.25em); }
+}
+@keyframes word {
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.45em); }
+}
+@keyframes after {
+  /* hidden also keeps the unseen buttons out of the Tab order */
+  from { opacity: 0; transform: translateY(12px); visibility: hidden; }
+}

@@ -2,11 +2,11 @@
 
 import { useState, type SVGProps } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Check, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Honeypot from '@/components/shared/Honeypot';
 import { siteConfig } from '@/lib/site';
+import Brand from './Brand';
 
 // Native SVGs to replace the removed Lucide brand icons
 const LinkedInIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -31,6 +31,34 @@ const socialLinks = [
   { label: 'LinkedIn', href: siteConfig.socials.linkedin, Icon: LinkedInIcon },
   { label: 'X', href: siteConfig.socials.x, Icon: XIcon },
   { label: 'GitHub', href: siteConfig.socials.github, Icon: GitHubIcon },
+];
+
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      ['HELIOS', '/product'],
+      ['Features', '/features'],
+      ['Reports', '/reports'],
+      ['Security', '/security'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About', '/about'],
+      ['Careers', '/careers'],
+      ['Contact', '/contact'],
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      ['Privacy Policy', '/privacy'],
+      ['Terms of Use', '/terms'],
+      ['Cookie Policy', '/cookies'],
+    ],
+  },
 ];
 
 type SubscribeState = 'idle' | 'submitting' | 'done';
@@ -71,111 +99,31 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-border-default bg-surface-page text-[15px] relative overflow-hidden">
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
-        {/* Two columns from `sm` (brand spans both) before the 12-col desk grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-12 lg:mb-16">
-
-          {/* Brand Col (Spans 4 columns) */}
-          <div className="sm:col-span-2 md:col-span-4 flex flex-col items-start">
-            <Link
-              href="/"
-              className="group flex items-center gap-3 font-bold text-[16px] text-text-primary mb-5 tracking-tight"
-            >
-              <Image
-                src="/assets/helios-ai-logo-256.png"
-                alt="HELIOS AI Labs"
-                width={256}
-                height={256}
-                sizes="28px"
-                className="object-contain h-7 w-7 rounded "
-              />
-              HELIOS AI Labs
-            </Link>
-            <p className="text-text-secondary leading-relaxed max-w-[38ch] mb-6 text-[15px]">
+    <footer className="w-full bg-primary-800 text-[16px] text-white">
+      <div className="mx-auto max-w-[1200px] px-4 pb-8 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+        <div className="grid grid-cols-1 gap-12 pb-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20 lg:pb-16">
+          <div>
+            <Brand />
+            <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-white/75">
               Read-only portfolio tracking for Indian investors, with plain
-              answers about your own holdings. For education only, not
-              investment advice.
+              answers about your own holdings.
             </p>
-            <div className="flex items-center gap-4">
-              {socialLinks.map(({ label, href, Icon }) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  whileHover={{ y: -3 }}
-                  whileTap={{ scale: 0.92 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                  className="w-10 h-10 sm:w-9 sm:h-9 rounded border border-border-default flex items-center justify-center text-text-secondary hover:text-accent-600 hover:border-accent-500 hover:bg-accent-50 transition-colors"
-                >
-                  <Icon className="w-4 h-4" />
-                </motion.a>
-              ))}
-            </div>
           </div>
 
-          {/* Links Col 1 (Spans 2 cols) */}
-          <div className="md:col-span-2">
-            <h2 className="mb-4 text-[15px] font-semibold text-text-primary">
-              Product
-            </h2>
-            <ul className="flex flex-col gap-3">
-              <li>
-                <FooterLink href="/product">HELIOS</FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/product#features">Features</FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/reports">Reports</FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/product#security">Security</FooterLink>
-              </li>
-            </ul>
-          </div>
-
-          {/* Links Col 2 (Spans 2 cols) */}
-          <div className="md:col-span-2">
-            <h2 className="mb-4 text-[15px] font-semibold text-text-primary">
-              Company
-            </h2>
-            <ul className="flex flex-col gap-3">
-              <li>
-                <FooterLink href="/about">About</FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/careers">Careers</FooterLink>
-              </li>
-              <li>
-                <FooterLink href="/contact">Contact</FooterLink>
-              </li>
-            </ul>
-          </div>
-
-          {/* Newsletter / Waitlist Col (Spans 4 cols) */}
-          <div className="sm:col-span-2 md:col-span-4">
-            <h2 className="mb-4 text-[15px] font-semibold text-text-primary">
-              Product updates
-            </h2>
-            <p className="text-text-secondary mb-4 text-[15px]">
-              New features and product news by email.
-            </p>
-
+          <div>
+            <h2 className="text-[22px] font-bold leading-tight">Get product news by email</h2>
             {subscribeState === 'done' ? (
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="status"
-                className="flex items-center gap-2 rounded border border-success-500/30 bg-success-50 px-3 py-2.5 text-[15px] font-medium text-text-primary max-w-sm"
+                className="mt-5 flex items-center gap-2 font-medium"
               >
-                <Check className="h-4 w-4 shrink-0 text-success-500" />
+                <Check aria-hidden="true" className="h-5 w-5 shrink-0 text-accent-500" />
                 You&rsquo;re on the list. We&rsquo;ll be in touch.
               </motion.p>
             ) : (
-              <form className="flex w-full max-w-sm gap-2" onSubmit={handleSubscribe}>
+              <form className="mt-5 flex w-full gap-2" onSubmit={handleSubscribe}>
                 <label htmlFor="newsletter-email" className="sr-only">
                   Email address
                 </label>
@@ -183,18 +131,21 @@ export default function Footer() {
                   id="newsletter-email"
                   name="email"
                   type="email"
-                  placeholder="you@company.com"
+                  placeholder="you@example.com"
                   required
                   autoComplete="email"
-                  className="h-10 px-3 flex-1 min-w-0 bg-surface-sunken border border-border-default rounded text-[15px] focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-all placeholder:text-text-tertiary"
+                  className="h-12 min-w-0 flex-1 rounded-lg border border-white/35 bg-transparent px-4 text-white transition-colors placeholder:text-white/65 hover:border-white/60 focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
                 />
                 <button
                   type="submit"
                   disabled={subscribeState === 'submitting'}
-                  className="h-10 px-4 shrink-0 bg-primary-700 text-white rounded text-[15px] font-semibold hover:bg-primary-600 active:bg-primary-800 active:scale-[0.97] disabled:opacity-70 transition-all duration-150 ease-standard flex items-center justify-center gap-1.5 min-w-[96px]"
+                  className="flex h-12 min-w-[112px] shrink-0 items-center justify-center rounded-lg bg-white px-5 font-semibold text-primary-700 transition-colors duration-200 hover:bg-accent-100 disabled:opacity-70"
                 >
                   {subscribeState === 'submitting' ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <>
+                      <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+                      <span className="sr-only">Sending</span>
+                    </>
                   ) : (
                     'Subscribe'
                   )}
@@ -203,63 +154,68 @@ export default function Footer() {
               </form>
             )}
             {subscribeError && (
-              <p role="alert" className="mt-2 text-[14px] font-medium text-error-600">
+              <p role="alert" className="mt-3 text-[15px] font-medium text-[#FCA5A5]">
                 {subscribeError}
               </p>
             )}
+          </div>
+        </div>
 
-            <div className="mt-8 pt-6 border-t border-border-subtle">
-              <address className="not-italic text-text-secondary flex flex-col gap-1 text-[14px]">
-                <span className="font-semibold text-text-primary">
-                  {siteConfig.legalName}
-                </span>
-                <span>
-                  {siteConfig.address.locality}, {siteConfig.address.region}{' '}
-                  {siteConfig.address.postalCode}
-                </span>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t sm:grid-cols-3 border-white/15 py-12 lg:grid-cols-[1fr_1fr_1fr_1.4fr] lg:py-14">
+          {columns.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="mb-3 text-[17px] font-bold">{title}</h2>
+              <ul>
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    <FooterLink href={href}>{label}</FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className="max-lg:col-span-full">
+            <h2 className="mb-3 text-[17px] font-bold">{siteConfig.legalName}</h2>
+            <address className="not-italic leading-relaxed text-white/75">
+              {siteConfig.address.locality}, {siteConfig.address.region}{' '}
+              {siteConfig.address.postalCode}, India
+              <br />
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-block py-1.5 text-accent-400 underline-offset-4 hover:underline"
+              >
+                {siteConfig.email}
+              </a>
+            </address>
+            <div className="-ml-3 mt-2 flex">
+              {socialLinks.map(({ label, href, Icon }) => (
                 <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-link-500 hover:underline mt-1 w-fit max-w-full break-all"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} (opens in a new tab)`}
+                  className="flex h-11 w-11 items-center justify-center text-white/75 transition-colors hover:text-accent-400"
                 >
-                  {siteConfig.email}
+                  <Icon className="h-5 w-5" />
                 </a>
-              </address>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-border-default text-[14px] text-text-tertiary">
-          <p className="text-center md:text-left">
-            Copyright &copy; {currentYear} {siteConfig.legalName}. All rights reserved.
+        <div className="flex flex-col gap-2 border-t border-white/15 pt-6 text-[14px] text-white/65 md:flex-row md:justify-between">
+          <p>
+            &copy; {currentYear} {siteConfig.legalName}
           </p>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-medium">
-            <Link
-              href="/privacy"
-              className="hover:text-text-primary transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="hover:text-text-primary transition-colors"
-            >
-              Terms of Use
-            </Link>
-            <Link
-              href="/cookies"
-              className="hover:text-text-primary transition-colors"
-            >
-              Cookie Policy
-            </Link>
-          </div>
+          <p>For education only, not investment advice.</p>
         </div>
       </div>
     </footer>
   );
 }
 
-/** Footer nav link with an underline that wipes in from the left on hover. */
+/** Footer nav link. */
 function FooterLink({
   href,
   children,
@@ -270,13 +226,9 @@ function FooterLink({
   return (
     <Link
       href={href}
-      className="group relative inline-block text-text-secondary hover:text-primary-700 transition-colors"
+      className="inline-block py-1.5 text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline"
     >
       {children}
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-accent-500 transition-transform duration-300 ease-standard group-hover:scale-x-100"
-      />
     </Link>
   );
 }
