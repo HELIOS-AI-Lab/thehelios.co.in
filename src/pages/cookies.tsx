@@ -26,7 +26,7 @@ const categories = [
   {
     title: 'Home page opening',
     description:
-      'This website notes that the opening animation has played, so it plays only once. The note is deleted when you close the tab.',
+      'This website notes when the opening animation last played, so it plays at most once every 5 minutes. The note is deleted when you close the tab.',
   },
 ];
 

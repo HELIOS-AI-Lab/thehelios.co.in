@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
-import { INTRO_SEEN } from '@/lib/intro';
+import { INTRO_EVERY, INTRO_SEEN } from '@/lib/intro';
 import { siteConfig } from '@/lib/site';
 import css from './Hero.module.css';
 
@@ -140,15 +140,15 @@ function draw(
 }
 
 /**
- * Home hero. First visit: a 4.8 s opening (separate accounts, HELIOS brings them
- * together, headline). The same dots then stay as the moving background.
+ * Home hero. A 4.8 s opening (separate accounts, HELIOS brings them together,
+ * headline), again every 5 minutes. The same dots stay as the moving background.
  */
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLDivElement>(null);
-  const clock = useRef({ start: -1e6, paused: false });
+  const clock = useRef({ start: -1e6, paused: false, played: 0 });
   // 'still' until the browser tells us: then no controls are offered
   const [mode, setMode] = useState<'still' | 'intro' | 'live' | 'paused'>('still');
 
@@ -157,15 +157,16 @@ export default function Hero() {
     root.removeAttribute('data-intro');
     void root.offsetWidth; // restarts the CSS animations on replay
     root.setAttribute('data-intro', 'play');
-    clock.current = { start: performance.now(), paused: false };
+    Object.assign(clock.current, { start: performance.now(), paused: false });
     setMode('intro');
   };
 
   const finish = () => {
     document.documentElement.removeAttribute('data-intro');
     clock.current.start = -1e6;
+    clock.current.played = Date.now();
     try {
-      sessionStorage.setItem(INTRO_SEEN, '1');
+      sessionStorage.setItem(INTRO_SEEN, String(clock.current.played));
     } catch {}
     setMode('live');
   };
@@ -179,11 +180,10 @@ export default function Hero() {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const root = document.documentElement;
-    let seen = false;
     try {
-      seen = !!sessionStorage.getItem(INTRO_SEEN);
+      clock.current.played = Number(sessionStorage.getItem(INTRO_SEEN));
     } catch {}
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- must land before paint; only the browser knows
+    const seen = Date.now() - clock.current.played < INTRO_EVERY;
     if (seen) setMode('live');
     else begin();
     return () => root.removeAttribute('data-intro');
@@ -194,6 +194,19 @@ export default function Hero() {
     const left = END * 1000 - (performance.now() - clock.current.start);
     const timer = setTimeout(finish, Math.max(0, left));
     return () => clearTimeout(timer);
+  }, [mode]);
+
+  // Play again when due, but only while the hero is in view and nobody is about to use a button
+  useEffect(() => {
+    if (mode !== 'live') return;
+    const timer = setInterval(() => {
+      const area = section.current;
+      if (!area || document.hidden || Date.now() - clock.current.played < INTRO_EVERY) return;
+      if (area.getBoundingClientRect().bottom < window.innerHeight / 2) return;
+      if (area.querySelector(':is(a, button):is(:hover, :focus-visible)')) return;
+      begin();
+    }, 1000);
+    return () => clearInterval(timer);
   }, [mode]);
 
   useEffect(() => {

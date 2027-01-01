@@ -26,11 +26,6 @@ export function organizationSchema() {
     image: absoluteUrl(siteConfig.ogImage),
     description: siteConfig.description,
     foundingDate: siteConfig.founded,
-    founder: {
-      '@type': 'Person',
-      name: siteConfig.founder.name,
-      sameAs: siteConfig.founder.linkedin,
-    },
     email: siteConfig.email,
     sameAs: [
       siteConfig.socials.linkedin,
