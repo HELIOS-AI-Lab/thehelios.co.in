@@ -24,6 +24,10 @@ export const siteConfig = {
     postalCode: '505528',
     country: 'IN',
   },
+  founder: {
+    name: 'Srikanth Bommaraveni',
+    linkedin: 'https://www.linkedin.com/in/srikanth-bommaraveni/',
+  },
   socials: {
     linkedin: 'https://www.linkedin.com/company/heliosailabs/',
     x: 'https://x.com/heliosailabs',

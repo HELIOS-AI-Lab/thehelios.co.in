@@ -321,7 +321,7 @@ function Field({
     error
       ? 'border-error-500'
       : focused
-        ? 'border-accent-500'
+        ? 'border-accent-600'
         : 'border-border-default hover:border-border-strong'
   );
 
@@ -347,7 +347,7 @@ function Field({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-none absolute -inset-px rounded ring-2 ring-accent-500/30"
+              className="pointer-events-none absolute -inset-px rounded ring-2 ring-accent-600/30"
             />
           )}
         </AnimatePresence>

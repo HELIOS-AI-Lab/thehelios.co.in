@@ -9,11 +9,11 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'destructive'
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const baseStyles =
-  'group/btn relative inline-flex items-center justify-center gap-1.5 font-semibold rounded-lg overflow-hidden transition-all duration-200 ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500 disabled:border-transparent disabled:shadow-none disabled:active:scale-100';
+  'group/btn relative inline-flex items-center justify-center gap-1.5 font-semibold rounded-lg overflow-hidden transition-all duration-200 ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 focus-visible:ring-offset-2 active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500 disabled:border-transparent disabled:shadow-none disabled:active:scale-100';
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent-500 text-primary-700 hover:bg-accent-400 hover:shadow-accent active:bg-accent-600',
+    'bg-accent-500 text-primary-700 hover:bg-accent-400 hover:shadow-accent active:bg-accent-300',
   secondary:
     'bg-white text-text-primary border border-border-default hover:bg-neutral-100 hover:border-border-strong hover:shadow-1 active:bg-neutral-200',
   tertiary:

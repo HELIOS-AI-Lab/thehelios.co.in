@@ -31,7 +31,7 @@ export default function SectorDemo() {
             </div>
             <div aria-hidden="true" className="h-4 bg-primary-50">
               <motion.div
-                className="h-4 origin-left rounded-r bg-[#00876F]"
+                className="h-4 origin-left rounded-r bg-[#2A62AD]"
                 style={{ width: `${(s.weight / sectors[0].weight) * 100}%` }}
                 variants={{
                   before: { scaleX: 0 },

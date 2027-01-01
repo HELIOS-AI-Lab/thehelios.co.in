@@ -43,14 +43,14 @@ export default function WhatIfDemo() {
             <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-[#B7791F]" /> Now
           </span>
           <span className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-[#00876F]" /> After
+            <span aria-hidden="true" className="h-3 w-3 rounded-sm bg-[#2A62AD]" /> After
           </span>
         </div>
         <ul className="space-y-5">
           {HOLDINGS.map((h) => {
             const bars = [
               ['Now', percent(h.value, TOTAL), 'bg-[#B7791F]'],
-              ['After', percent(h === bank ? amount : h.value, total), 'bg-[#00876F]'],
+              ['After', percent(h === bank ? amount : h.value, total), 'bg-[#2A62AD]'],
             ] as const;
             return (
               <li key={h.name}>

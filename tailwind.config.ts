@@ -13,29 +13,29 @@ const config: Config = {
         display: ['var(--font-display)', 'var(--font-body)', 'sans-serif'],
       },
       colors: {
-        // Deep teal ink, from the logo and the live app
+        // Midnight navy
         primary: {
-          50: '#F2F6F6',
-          100: '#DFE9E8',
-          200: '#BFD1D0',
-          300: '#8FABAA',
-          400: '#557473',
-          500: '#235552',
-          600: '#17413F',
-          700: '#0F2F31',
-          800: '#0A2224',
-          900: '#071819',
+          50: '#F3F5F9',
+          100: '#E1E7F0',
+          200: '#C3CEDF',
+          300: '#94A5C0',
+          400: '#586B8C',
+          500: '#274068',
+          600: '#1A3156',
+          700: '#0F2140',
+          800: '#0A1830',
+          900: '#06101F',
         },
-        // App teal
+        // Pale blue tints (50-200), gold (300-500), blue for text and links (600-700)
         accent: {
-          50: '#E7F3F2',
-          100: '#CFE8E5',
-          200: '#A6D8D2',
-          300: '#86D3CB',
-          400: '#62CBC1',
-          500: '#3CB9AE', // Primary buttons
-          600: '#0B7A75', // Text and icons on white
-          700: '#08625E',
+          50: '#EEF2F8',
+          100: '#DBE4F1',
+          200: '#B9C9E2',
+          300: '#E8D3A0',
+          400: '#DFC383',
+          500: '#D2AE5E', // Gold: primary buttons
+          600: '#1F4F8F', // Text and icons on white
+          700: '#173D70',
         },
         neutral: {
           50: '#FAFAFA',
@@ -50,13 +50,13 @@ const config: Config = {
         error: { 500: '#EF4444', 600: '#DC2626', 700: '#B91C1C' },
         success: { 50: '#F0FDF4', 500: '#22C55E' },
         warning: { 500: '#F59E0B' },
-        link: { 50: '#E7F3F2', 500: '#0B7A75', 600: '#0B7A75', 700: '#08625E' },
+        link: { 50: '#EEF2F8', 500: '#1F4F8F', 600: '#1F4F8F', 700: '#173D70' },
         
         // Semantic Tokens mapping
         surface: {
           page: '#FFFFFF',
           card: '#FFFFFF',
-          sunken: '#F2F6F6',
+          sunken: '#F3F5F9',
         },
         text: {
           primary: '#17202B',
@@ -74,8 +74,8 @@ const config: Config = {
         '8': '0 8px 16px -4px rgba(19, 25, 33, 0.1), 0 4px 6px -2px rgba(19, 25, 33, 0.05)',
         // Lift used on hover for cards and feature tiles
         'lift': '0 18px 32px -12px rgba(19, 25, 33, 0.16), 0 6px 12px -6px rgba(19, 25, 33, 0.08)',
-        // Warm halo for accent-coloured CTAs
-        'accent': '0 8px 24px -8px rgba(11, 122, 117, 0.45)',
+        // Gold halo for accent-coloured CTAs
+        'accent': '0 8px 24px -8px rgba(210, 174, 94, 0.45)',
       },
       transitionTimingFunction: {
         'standard': 'cubic-bezier(0.16, 1, 0.3, 1)', // Smooth, professional easing
@@ -135,12 +135,6 @@ const config: Config = {
           '0%': { transform: 'translateX(-120%)' },
           '100%': { transform: 'translateX(120%)' },
         },
-        // Route entrance. Opacity only — a transform here would make the
-        // wrapper the containing block for the fixed navbar.
-        'page-enter': {
-          from: { opacity: '0' },
-          to: { opacity: '1' },
-        },
         // On-mount entrance for above-the-fold content
         'rise-in': {
           from: { opacity: '0', transform: 'translateY(20px)' },
@@ -164,7 +158,6 @@ const config: Config = {
         'signal': 'signal 3.2s linear infinite',
         'node-pulse': 'node-pulse 3.4s ease-in-out infinite',
         'sheen': 'sheen 2.4s ease-in-out infinite',
-        'page-enter': 'page-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

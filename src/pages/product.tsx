@@ -5,6 +5,7 @@ import AccessDiagram from '@/components/demos/AccessDiagram';
 import AlertDemo from '@/components/demos/AlertDemo';
 import FallDemo from '@/components/demos/FallDemo';
 import SectorDemo from '@/components/demos/SectorDemo';
+import AppScreens from '@/components/demos/AppScreens';
 import { ButtonLink } from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import { siteConfig } from '@/lib/site';
@@ -114,6 +115,11 @@ export default function ProductPage() {
             <AlertDemo />
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+        <h2 className={`${H2} mb-12`}>See it in the app</h2>
+        <AppScreens />
       </section>
 
       <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">

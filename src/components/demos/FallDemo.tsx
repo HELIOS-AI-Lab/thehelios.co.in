@@ -44,11 +44,11 @@ export default function FallDemo() {
           fill="#B7791F"
           variants={{ before: { opacity: 0 }, after: { opacity: 0.18, transition: { delay: 1.7, duration: 0.5 } } }}
         />
-        <line x1="0" x2={W} y1={H} y2={H} stroke="#BFD1D0" />
+        <line x1="0" x2={W} y1={H} y2={H} stroke="#C3CEDF" />
         <motion.path
           d={LINE}
           fill="none"
-          stroke="#00876F"
+          stroke="#2A62AD"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -57,8 +57,8 @@ export default function FallDemo() {
             after: { pathLength: 1, transition: { duration: 1.7, ease: 'easeInOut' } },
           }}
         />
-        <line x1={x(at)} x2={x(at)} y1="0" y2={H} stroke="#557473" strokeDasharray="4 4" />
-        <circle cx={x(at)} cy={y(values[at])} r="7" fill="#00876F" stroke="#fff" strokeWidth="2" />
+        <line x1={x(at)} x2={x(at)} y1="0" y2={H} stroke="#586B8C" strokeDasharray="4 4" />
+        <circle cx={x(at)} cy={y(values[at])} r="7" fill="#2A62AD" stroke="#fff" strokeWidth="2" />
       </svg>
 
       <input

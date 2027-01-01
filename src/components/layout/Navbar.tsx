@@ -261,7 +261,7 @@ export default function Navbar() {
                 <Link
                   href={siteConfig.product.url}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-1.5 h-10 w-full text-[14px] font-semibold bg-accent-500 text-primary-700 rounded hover:bg-accent-400 active:bg-accent-600 transition-colors"
+                  className="flex items-center justify-center gap-1.5 h-10 w-full text-[14px] font-semibold bg-accent-500 text-primary-700 rounded hover:bg-accent-400 active:bg-accent-300 transition-colors"
                 >
                   Open app
                 </Link>

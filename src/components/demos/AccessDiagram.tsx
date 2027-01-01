@@ -19,14 +19,14 @@ export default function AccessDiagram() {
       fontSize="16"
       fill="#fff"
     >
-      <rect x="1" y="30" width="120" height="170" rx="14" fill="#17413F" />
+      <rect x="1" y="30" width="120" height="170" rx="14" fill="#1A3156" />
       <text x="61" y="120" textAnchor="middle" fontWeight="600">Your broker</text>
-      <rect x="359" y="30" width="120" height="170" rx="14" fill="#CFE8E5" />
-      <text x="419" y="120" textAnchor="middle" fontWeight="600" fill="#0F2F31">HELIOS</text>
+      <rect x="359" y="30" width="120" height="170" rx="14" fill="#DBE4F1" />
+      <text x="419" y="120" textAnchor="middle" fontWeight="600" fill="#0F2140">HELIOS</text>
 
       {['Holdings', 'Prices', 'Trades'].map((label, i) => (
         <g key={label}>
-          <line x1="133" x2="347" y1={62 + i * 34} y2={62 + i * 34} stroke="#235552" strokeWidth="2" />
+          <line x1="133" x2="347" y1={62 + i * 34} y2={62 + i * 34} stroke="#274068" strokeWidth="2" />
           <motion.g
             variants={{
               before: { x: 0, opacity: 0 },
@@ -37,8 +37,8 @@ export default function AccessDiagram() {
               },
             }}
           >
-            <rect x="133" y={49 + i * 34} width="84" height="26" rx="6" fill="#3CB9AE" />
-            <text x="175" y={67 + i * 34} textAnchor="middle" fontSize="14" fontWeight="600" fill="#0F2F31">
+            <rect x="133" y={49 + i * 34} width="84" height="26" rx="6" fill="#D2AE5E" />
+            <text x="175" y={67 + i * 34} textAnchor="middle" fontSize="14" fontWeight="600" fill="#0F2140">
               {label}
             </text>
           </motion.g>
@@ -53,7 +53,7 @@ export default function AccessDiagram() {
         }}
       >
         <rect x="263" y="161" width="84" height="26" rx="6" fill="#E0A84A" />
-        <text x="305" y="179" textAnchor="middle" fontSize="14" fontWeight="600" fill="#0F2F31">Orders</text>
+        <text x="305" y="179" textAnchor="middle" fontSize="14" fontWeight="600" fill="#0F2140">Orders</text>
       </motion.g>
       <motion.g variants={show(2.2)}>
         <line x1="166" x2="166" y1="152" y2="196" stroke="#E0A84A" strokeWidth="5" strokeLinecap="round" />

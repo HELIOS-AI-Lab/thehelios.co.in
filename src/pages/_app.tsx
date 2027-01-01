@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { MotionConfig } from 'framer-motion';
 
 import { siteConfig } from '@/lib/site';
+import { useCrossFade } from '@/lib/useCrossFade';
 import Navbar from '@/components/layout/Navbar';
 import CookieBanner from '@/components/shared/CookieBanner';
 
@@ -17,6 +18,7 @@ const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-disp
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
+  const page = useCrossFade<HTMLDivElement>();
 
   return (
     /*
@@ -28,7 +30,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Head>
         {/* charSet is emitted by next/document automatically — don't duplicate it here */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0F2F31" />
+        <meta name="theme-color" content="#0F2140" />
         <meta name="format-detection" content="telephone=no" />
 
         {/* Icons — sized variants, so the tab no longer pulls the 907 KB master */}
@@ -59,12 +61,9 @@ export default function App({ Component, pageProps }: AppProps) {
             underline can slide from one link to the next. */}
         <Navbar />
 
-        {/*
-          Keying on the route remounts the subtree on navigation, which restarts
-          the CSS entrance. Keep this a plain <div>: a <motion.div> around every
-          page left the screen blank and broke the scroll-triggered animations.
-        */}
-        <div key={router.pathname} className="animate-page-enter">
+        {/* A plain <div>: a <motion.div> around every page left the screen blank
+            and broke the scroll-triggered animations. */}
+        <div ref={page} key={router.pathname}>
           <Component {...pageProps} />
         </div>
 
