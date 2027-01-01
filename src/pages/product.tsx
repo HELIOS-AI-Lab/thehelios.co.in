@@ -1,7 +1,10 @@
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
 import ClosingCta from '@/components/shared/ClosingCta';
+import AccessDiagram from '@/components/demos/AccessDiagram';
 import AlertDemo from '@/components/demos/AlertDemo';
+import FallDemo from '@/components/demos/FallDemo';
+import SectorDemo from '@/components/demos/SectorDemo';
 import { ButtonLink } from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import { siteConfig } from '@/lib/site';
@@ -37,6 +40,11 @@ const features = [
   {
     title: 'What-if and paper trading',
     description: 'Try an idea with simulated money before you act on it.',
+  },
+  {
+    title: 'Statements and tax files',
+    description:
+      'A monthly statement, capital gains and a Schedule 112A file, as PDF or CSV.',
   },
   {
     title: 'Alerts',
@@ -108,6 +116,19 @@ export default function ProductPage() {
         </div>
       </section>
 
+      <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+        <div className="grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <div>
+            <h2 className={`${H2} mb-10`}>How far it has fallen before</h2>
+            <FallDemo />
+          </div>
+          <div>
+            <h2 className={`${H2} mb-10`}>Where your money sits</h2>
+            <SectorDemo />
+          </div>
+        </div>
+      </section>
+
       <section className="bg-accent-50 py-20 lg:py-28">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <h2 className={`${H2} mb-12`}>From sign-up to your first answer</h2>
@@ -129,7 +150,10 @@ export default function ProductPage() {
 
       <section id="security" className="bg-primary-700 py-20 text-white lg:py-28">
         <div className="mx-auto grid max-w-[1200px] gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-          <h2 className={H2}>HELIOS can read. It can never trade.</h2>
+          <div>
+            <h2 className={`${H2} mb-10`}>HELIOS can read. It can never trade.</h2>
+            <AccessDiagram />
+          </div>
           <ul className="space-y-5 text-[17px] leading-relaxed text-white/85">
             {security.map((point) => (
               <li key={point}>{point}</li>

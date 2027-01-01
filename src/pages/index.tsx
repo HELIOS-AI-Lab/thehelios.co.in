@@ -1,8 +1,11 @@
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
 import ClosingCta from '@/components/shared/ClosingCta';
+import AccessDiagram from '@/components/demos/AccessDiagram';
 import AskDemo from '@/components/demos/AskDemo';
 import MergeDemo from '@/components/demos/MergeDemo';
+import ReportDemo from '@/components/demos/ReportDemo';
+import WhatIfDemo from '@/components/demos/WhatIfDemo';
 import { ButtonLink } from '@/components/ui/Button';
 import { siteConfig } from '@/lib/site';
 import {
@@ -76,13 +79,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <h2 className="mb-10 max-w-[18ch] text-[clamp(1.9rem,1.2rem+2.6vw,3.25rem)] font-bold leading-[1.05] lg:mb-14">
+          Try a change before you make it
+        </h2>
+        <WhatIfDemo />
+      </section>
+
+      <section className="overflow-hidden bg-accent-50 py-20 lg:py-28">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-10 max-w-[18ch] text-[clamp(1.9rem,1.2rem+2.6vw,3.25rem)] font-bold leading-[1.05] lg:mb-14">
+            Statements and tax files, ready to download
+          </h2>
+          <ReportDemo />
+        </div>
+      </section>
+
       <section className="bg-primary-700 py-20 text-white lg:py-28">
-        <div className="mx-auto grid max-w-[1200px] gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+        <div className="mx-auto grid max-w-[1200px] gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-8">
           <h2 className="text-[clamp(2.25rem,1.3rem+3.6vw,4.25rem)] font-bold leading-[1]">
             HELIOS can read. It can never trade.
           </h2>
-          <div className="max-w-[52ch] self-end text-[17px] leading-relaxed text-white/80">
-            <p>
+          <div className="max-w-[560px] text-[17px] leading-relaxed text-white/80">
+            <AccessDiagram />
+            <p className="mt-8">
               Access to your accounts is read-only. No code in HELIOS places,
               changes or cancels an order, and an automated test stops the build
               if any appears.

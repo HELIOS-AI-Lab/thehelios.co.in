@@ -20,7 +20,7 @@ export default function AlertDemo() {
         <motion.path
           d={LINE}
           fill="none"
-          stroke="#0B7A75"
+          stroke="#00876F"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -33,7 +33,7 @@ export default function AlertDemo() {
           cx="320"
           cy="128"
           r="6"
-          fill="#0B7A75"
+          fill="#00876F"
           variants={{
             before: { opacity: 0, scale: 0 },
             after: { opacity: 1, scale: 1, transition: { delay: 1.75, type: 'spring', stiffness: 300, damping: 16 } },

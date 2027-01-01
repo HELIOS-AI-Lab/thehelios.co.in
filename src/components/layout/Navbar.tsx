@@ -12,6 +12,7 @@ import { siteConfig } from '@/lib/site';
 const navLinks = [
   { name: 'Product', href: '/product' },
   { name: 'Features', href: '/product#features' },
+  { name: 'Reports', href: '/reports' },
   { name: 'Security', href: '/product#security' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },

@@ -129,6 +129,9 @@ export default function Footer() {
                 <FooterLink href="/product#features">Features</FooterLink>
               </li>
               <li>
+                <FooterLink href="/reports">Reports</FooterLink>
+              </li>
+              <li>
                 <FooterLink href="/product#security">Security</FooterLink>
               </li>
             </ul>
