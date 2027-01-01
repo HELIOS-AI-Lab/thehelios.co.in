@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -18,11 +18,45 @@ const navLinks = [
   { name: 'Contact', href: '/contact' },
 ];
 
+const noSubscribe = () => () => {};
+
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const pathname = router.pathname;
+
+  // The #hash is unknown on the server, so use it only after hydration.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const current =
+    hydrated && navLinks.some((link) => link.href === router.asPath)
+      ? router.asPath
+      : pathname;
+
+  // One underline for the whole menu: it slides to the active link, and fades
+  // on pages that have none. The observer also covers font loading and resizing.
+  const navRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    const bar = barRef.current;
+    if (!nav || !bar) return;
+    const place = () => {
+      const link = nav.querySelector<HTMLElement>('[data-active]');
+      if (!link) {
+        bar.style.opacity = '0';
+        return;
+      }
+      // Coming from hidden: appear in place instead of sliding in from elsewhere
+      bar.style.transitionProperty = bar.style.opacity === '1' ? 'transform, opacity' : 'opacity';
+      bar.style.transform = `translateX(${link.offsetLeft + 14}px) scaleX(${link.offsetWidth - 28})`;
+      bar.style.opacity = '1';
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [current]);
 
   // Detect scroll for dynamic header styling.
   // Reads are batched into a rAF and the listener is passive, so scrolling
@@ -107,36 +141,34 @@ export default function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
+          ref={navRef}
           aria-label="Primary"
           className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2"
         >
           {navLinks.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = current === link.href;
             return (
               <Link
                 key={link.name}
+                data-active={isActive || undefined}
                 href={link.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={`group/link text-[15px] font-medium px-3.5 py-1.5 rounded-md transition-colors duration-200 ease-standard relative ${
+                aria-current={pathname === link.href ? 'page' : undefined}
+                className={`text-[15px] font-medium px-3.5 py-1.5 rounded-md transition-colors duration-300 ease-standard relative ${
                   isActive
                     ? 'text-white'
                     : 'text-white/70 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {link.name}
-                {isActive ? (
-                  <motion.span
-                    layoutId="navbar-indicator"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent-500 rounded-t-full"
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                  />
-                ) : (
-                  // Inactive links get a hover rule that wipes in from the left
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] origin-left scale-x-0 rounded-t-full bg-white/40 transition-transform duration-300 ease-standard group-hover/link:scale-x-100" />
-                )}
               </Link>
             );
           })}
+          <span
+            ref={barRef}
+            aria-hidden="true"
+            style={{ opacity: 0 }}
+            className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-px origin-left bg-accent-500 duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]"
+          />
         </nav>
 
         {/* Desktop CTA */}

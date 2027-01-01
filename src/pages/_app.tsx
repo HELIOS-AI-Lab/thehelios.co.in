@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { MotionConfig } from 'framer-motion';
 
 import { siteConfig } from '@/lib/site';
+import Navbar from '@/components/layout/Navbar';
 import CookieBanner from '@/components/shared/CookieBanner';
 
 // Import global CSS (ensure this file exists as shown in Step 4)
@@ -46,12 +47,24 @@ export default function App({ Component, pageProps }: AppProps) {
       <div
         className={`${body.variable} ${display.variable} font-sans antialiased text-text-primary bg-surface-page min-h-screen`}
       >
+        {/* Keyboard users can jump the nav; hidden until focused */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-md focus:bg-accent-500 focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-primary-700"
+        >
+          Skip to content
+        </a>
+
+        {/* Lives here, not in Layout, so it stays mounted between pages and its
+            underline can slide from one link to the next. */}
+        <Navbar />
+
         {/*
           Keying on the route remounts the subtree on navigation, which restarts
           the CSS entrance. Keep this a plain <div>: a <motion.div> around every
           page left the screen blank and broke the scroll-triggered animations.
         */}
-        <div key={router.asPath} className="animate-page-enter">
+        <div key={router.pathname} className="animate-page-enter">
           <Component {...pageProps} />
         </div>
 
