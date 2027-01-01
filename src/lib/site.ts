@@ -32,7 +32,7 @@ export const siteConfig = {
   },
   product: {
     // Moves to portfolio.heliosailabs.com once the app answers there.
-    url: 'https://portfolio.thehelios.co.in/',
+    url: 'https://portfolio.heliosailabs.com/',
   },
 } as const;
 

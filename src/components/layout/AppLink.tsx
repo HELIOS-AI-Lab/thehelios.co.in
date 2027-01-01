@@ -2,10 +2,9 @@ import { useSyncExternalStore } from 'react';
 import { siteConfig } from '@/lib/site';
 
 /*
- * The app will set `helios_signed_in=1` for .heliosailabs.com at sign-in and remove it at
- * sign-out. It only says that someone is signed in; it gives no access. Until the app runs on
- * portfolio.heliosailabs.com the cookie cannot reach this site, so the button says "Sign in";
- * the app's sign-in page sends people who are already signed in straight to their portfolio.
+ * The app sets `helios_signed_in=1` for heliosailabs.com at sign-in and removes it at sign-out.
+ * It only says that someone is signed in; it gives no access. If it is missing, the app's sign-in
+ * page still sends people who are already signed in straight to their portfolio.
  */
 const signedIn = () => /(?:^|;\s*)helios_signed_in=1(?:;|$)/.test(document.cookie);
 

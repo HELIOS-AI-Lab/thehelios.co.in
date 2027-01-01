@@ -16,7 +16,7 @@ const categories = [
   {
     title: 'Essential and security',
     description:
-      'Needed to sign you in, keep your session active and protect forms against misuse.',
+      'Needed to sign you in, keep your session active and protect forms against misuse. One of them tells this website only that someone is signed in, so the button can say "Portfolio".',
   },
   {
     title: 'Preferences',
