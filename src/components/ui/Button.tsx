@@ -47,19 +47,6 @@ export function buttonStyles({
   return cn(baseStyles, variants[variant], sizes[size], fullWidth && 'w-full', className);
 }
 
-/**
- * Sheen that sweeps across the control on hover. Decorative only; it sits
- * behind the label via z-index so it never intercepts pointer events.
- */
-function Sheen() {
-  return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-[750ms] ease-standard group-hover/btn:translate-x-full"
-    />
-  );
-}
-
 /** Icons nudge in the direction they point when the control is hovered. */
 const leadingIconMotion =
   'shrink-0 relative transition-transform duration-200 ease-standard group-hover/btn:-translate-x-0.5';
@@ -95,7 +82,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className={buttonStyles({ variant, size, fullWidth, className })}
       {...props}
     >
-      <Sheen />
       {isLoading && <Loader2 className="w-4 h-4 animate-spin shrink-0 relative" />}
       {!isLoading && leadingIcon && (
         <span className={leadingIconMotion}>{leadingIcon}</span>
@@ -145,7 +131,6 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
 
     const content = (
       <>
-        <Sheen />
         {leadingIcon && <span className={leadingIconMotion}>{leadingIcon}</span>}
         <span className="truncate relative">{children}</span>
         {trailingIcon && <span className={trailingIconMotion}>{trailingIcon}</span>}

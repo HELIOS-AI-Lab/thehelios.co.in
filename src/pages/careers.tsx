@@ -1,11 +1,7 @@
-import React from 'react';
-
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
-import { HeroSection } from '@/components/ui/HeroSection';
 import { ButtonLink } from '@/components/ui/Button';
-import SectionHeading from '@/components/ui/SectionHeading';
-import { RevealText } from '@/components/ui/Reveal';
+import PageHeader from '@/components/ui/PageHeader';
 import { siteConfig } from '@/lib/site';
 import {
   breadcrumbSchema,
@@ -37,36 +33,31 @@ export default function CareersPage() {
     <Layout>
       <Seo title="Careers" description={DESCRIPTION} path="/careers" jsonLd={jsonLd} />
 
-      <HeroSection
-        theme="inverse"
-        badge="Careers"
-        title={<RevealText text="Build HELIOS with us" />}
-        subtitle="We are a small team working on one product for Indian investors."
-        primaryAction={
-          <ButtonLink href={`mailto:${siteConfig.email}?subject=Careers`} variant="primary" size="lg">
-            Write to us
-          </ButtonLink>
-        }
-      />
+      <PageHeader
+        title="Build HELIOS with us"
+        lead="We are a small team working on one product for Indian investors."
+      >
+        <ButtonLink href={`mailto:${siteConfig.email}?subject=Careers`} variant="primary" size="lg">
+          Write to us
+        </ButtonLink>
+      </PageHeader>
 
-      <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <SectionHeading
-          eyebrow="How we work"
-          title="What we value"
-          description="No open role is listed right now. If this fits you, send a short note and a link to your work."
-          className="mb-10"
-        />
-        <ul className="grid gap-6 md:grid-cols-3">
+      <section className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8">
+        <h2 className="text-[clamp(1.75rem,1.2rem+2vw,2.6rem)] font-bold">What we value</h2>
+        <dl className="mt-10 space-y-8">
           {values.map(([title, text]) => (
-            <li
-              key={title}
-              className="rounded-xl border border-border-default bg-surface-card p-6"
-            >
-              <h3 className="mb-2 text-[18px] font-bold">{title}</h3>
-              <p className="text-[14px] leading-relaxed text-text-secondary">{text}</p>
-            </li>
+            <div key={title} className="sm:grid sm:grid-cols-[16rem_1fr] sm:gap-8">
+              <dt className="text-[20px] font-semibold">{title}</dt>
+              <dd className="mt-1 max-w-[56ch] text-[17px] leading-relaxed text-text-secondary sm:mt-0">
+                {text}
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <p className="mt-12 max-w-[60ch] text-[17px] leading-relaxed">
+          No open role is listed right now. If this fits you, send a short note
+          and a link to your work.
+        </p>
       </section>
     </Layout>
   );

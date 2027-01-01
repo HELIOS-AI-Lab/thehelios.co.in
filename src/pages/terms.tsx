@@ -1,5 +1,4 @@
 import React from 'react';
-import { Scale, AlertTriangle } from 'lucide-react';
 
 import Seo from '@/components/shared/Seo';
 import LegalLayout, { LegalSection } from '@/components/shared/LegalLayout';
@@ -39,18 +38,15 @@ export default function TermsPage() {
       />
 
       <LegalLayout
-        eyebrow="Legal Agreement"
-        icon={<Scale className="h-4 w-4" />}
         title="Terms of Use"
         effectiveDate="1 January 2027"
         effectiveDateISO="2027-01-01"
       >
         <LegalSection
           title="Financial disclaimer"
-          icon={<AlertTriangle className="h-5 w-5 text-warning-500" />}
           className="rounded-lg border border-warning-500/20 bg-warning-500/10 p-6"
         >
-          <p className="text-[14px] text-primary-800">
+          <p className="text-[16px] text-primary-800">
             HELIOS is a portfolio analysis and education tool. It has read-only
             access to the accounts you connect and cannot place, change or cancel
             orders.{' '}
@@ -74,7 +70,7 @@ export default function TermsPage() {
 
         <LegalSection title="2. Acceptable use and system integrity">
           <p className="mb-4">You are strictly prohibited from:</p>
-          <ul className="list-disc space-y-2 pl-5 text-[14px]">
+          <ul className="list-disc space-y-2 pl-5 text-[16px]">
             <li>
               Reverse-engineering HELIOS software or models.
             </li>

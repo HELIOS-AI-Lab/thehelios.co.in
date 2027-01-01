@@ -71,17 +71,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-surface-page border-t border-border-default mt-12 sm:mt-16 text-[13px] relative overflow-hidden">
-      {/* Structural Top Border Highlight */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-primary-700" />
-
-      {/* Faint technical grid, faded out towards the bottom */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-light bg-grid mask-fade-bottom opacity-70"
-      />
-
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
+    <footer className="w-full border-t border-border-default bg-surface-page text-[15px] relative overflow-hidden">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
         {/* Two columns from `sm` (brand spans both) before the 12-col desk grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-12 lg:mb-16">
 
@@ -97,11 +88,11 @@ export default function Footer() {
                 width={256}
                 height={256}
                 sizes="28px"
-                className="object-contain h-7 w-7 rounded transition-transform duration-300 ease-spring group-hover:scale-110 group-hover:-rotate-6"
+                className="object-contain h-7 w-7 rounded "
               />
               HELIOS AI Labs
             </Link>
-            <p className="text-text-secondary leading-relaxed max-w-[38ch] mb-6 text-[14px]">
+            <p className="text-text-secondary leading-relaxed max-w-[38ch] mb-6 text-[15px]">
               Read-only portfolio tracking for Indian investors, with plain
               answers about your own holdings. For education only, not
               investment advice.
@@ -127,7 +118,7 @@ export default function Footer() {
 
           {/* Links Col 1 (Spans 2 cols) */}
           <div className="md:col-span-2">
-            <h2 className="text-[11px] font-bold text-text-primary uppercase tracking-widest mb-5">
+            <h2 className="mb-4 text-[15px] font-semibold text-text-primary">
               Product
             </h2>
             <ul className="flex flex-col gap-3">
@@ -145,7 +136,7 @@ export default function Footer() {
 
           {/* Links Col 2 (Spans 2 cols) */}
           <div className="md:col-span-2">
-            <h2 className="text-[11px] font-bold text-text-primary uppercase tracking-widest mb-5">
+            <h2 className="mb-4 text-[15px] font-semibold text-text-primary">
               Company
             </h2>
             <ul className="flex flex-col gap-3">
@@ -163,10 +154,10 @@ export default function Footer() {
 
           {/* Newsletter / Waitlist Col (Spans 4 cols) */}
           <div className="sm:col-span-2 md:col-span-4">
-            <h2 className="text-[11px] font-bold text-text-primary uppercase tracking-widest mb-5">
+            <h2 className="mb-4 text-[15px] font-semibold text-text-primary">
               Product updates
             </h2>
-            <p className="text-text-secondary mb-4 text-[13px]">
+            <p className="text-text-secondary mb-4 text-[15px]">
               New features and product news by email.
             </p>
 
@@ -175,7 +166,7 @@ export default function Footer() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 role="status"
-                className="flex items-center gap-2 rounded border border-success-500/30 bg-success-50 px-3 py-2.5 text-[13px] font-medium text-text-primary max-w-sm"
+                className="flex items-center gap-2 rounded border border-success-500/30 bg-success-50 px-3 py-2.5 text-[15px] font-medium text-text-primary max-w-sm"
               >
                 <Check className="h-4 w-4 shrink-0 text-success-500" />
                 You&rsquo;re on the list. We&rsquo;ll be in touch.
@@ -192,12 +183,12 @@ export default function Footer() {
                   placeholder="you@company.com"
                   required
                   autoComplete="email"
-                  className="h-10 px-3 flex-1 min-w-0 bg-surface-sunken border border-border-default rounded text-[13px] focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-all placeholder:text-text-tertiary"
+                  className="h-10 px-3 flex-1 min-w-0 bg-surface-sunken border border-border-default rounded text-[15px] focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 transition-all placeholder:text-text-tertiary"
                 />
                 <button
                   type="submit"
                   disabled={subscribeState === 'submitting'}
-                  className="h-10 px-4 shrink-0 bg-primary-700 text-white rounded text-[13px] font-semibold hover:bg-primary-600 active:bg-primary-800 active:scale-[0.97] disabled:opacity-70 transition-all duration-150 ease-standard flex items-center justify-center gap-1.5 min-w-[96px]"
+                  className="h-10 px-4 shrink-0 bg-primary-700 text-white rounded text-[15px] font-semibold hover:bg-primary-600 active:bg-primary-800 active:scale-[0.97] disabled:opacity-70 transition-all duration-150 ease-standard flex items-center justify-center gap-1.5 min-w-[96px]"
                 >
                   {subscribeState === 'submitting' ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -209,13 +200,13 @@ export default function Footer() {
               </form>
             )}
             {subscribeError && (
-              <p role="alert" className="mt-2 text-[12px] font-medium text-error-600">
+              <p role="alert" className="mt-2 text-[14px] font-medium text-error-600">
                 {subscribeError}
               </p>
             )}
 
             <div className="mt-8 pt-6 border-t border-border-subtle">
-              <address className="not-italic text-text-secondary flex flex-col gap-1 text-[12px]">
+              <address className="not-italic text-text-secondary flex flex-col gap-1 text-[14px]">
                 <span className="font-semibold text-text-primary">
                   {siteConfig.legalName}
                 </span>
@@ -235,7 +226,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-border-default text-[12px] text-text-tertiary">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-border-default text-[14px] text-text-tertiary">
           <p className="text-center md:text-left">
             Copyright &copy; {currentYear} {siteConfig.legalName}. All rights reserved.
           </p>

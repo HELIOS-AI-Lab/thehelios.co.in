@@ -1,12 +1,7 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
-
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
-import { HeroSection } from '@/components/ui/HeroSection';
 import { ButtonLink } from '@/components/ui/Button';
-import SectionHeading from '@/components/ui/SectionHeading';
-import { RevealText } from '@/components/ui/Reveal';
+import PageHeader from '@/components/ui/PageHeader';
 import { siteConfig } from '@/lib/site';
 import {
   breadcrumbSchema,
@@ -43,18 +38,17 @@ export default function AboutPage() {
     <Layout>
       <Seo title="About" description={DESCRIPTION} path="/about" jsonLd={jsonLd} />
 
-      <HeroSection
-        theme="light"
-        alignment="left"
-        badge="About us"
-        title={<RevealText text="The company behind HELIOS" />}
-        subtitle="We build one product: HELIOS, the app that shows Indian investors their whole portfolio and explains it in plain language."
+      <PageHeader
+        title="The company behind HELIOS"
+        lead="We build one product: the app that shows Indian investors their whole portfolio and explains it in plain language."
       />
 
-      <section className="mx-auto grid max-w-[1280px] gap-10 px-4 py-14 sm:px-6 sm:py-16 md:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
+      <section className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 sm:py-16 md:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
         <div>
-          <SectionHeading eyebrow="Why HELIOS" title="Investors deserve clear answers" className="mb-6" />
-          <div className="space-y-4 text-[15px] leading-relaxed text-text-secondary">
+          <h2 className="mb-6 text-[clamp(1.75rem,1.2rem+2vw,2.6rem)] font-bold leading-[1.08]">
+            Your accounts never show the full picture
+          </h2>
+          <div className="space-y-4 text-[17px] leading-relaxed text-text-secondary">
             <p>
               Many people hold shares and funds in several places. Each account
               shows its own numbers, and none of them explains the full picture.
@@ -67,10 +61,10 @@ export default function AboutPage() {
             <p>HELIOS is live and invite-only while we improve it with our first users.</p>
           </div>
         </div>
-        <dl className="h-fit divide-y divide-border-subtle rounded-xl border border-border-default bg-surface-card px-6">
+        <dl className="h-fit rounded-2xl bg-accent-50 px-6 py-3">
           {facts.map(([label, value]) => (
             <div key={label} className="py-4">
-              <dt className="text-[12px] font-bold uppercase tracking-wider text-text-tertiary">
+              <dt className="text-[14px] text-text-tertiary">
                 {label}
               </dt>
               <dd className="mt-1 text-[15px] font-medium text-text-primary">{value}</dd>
@@ -79,13 +73,8 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      <section className="px-4 pb-16 text-center sm:px-6 lg:pb-24">
-        <ButtonLink
-          href="/product"
-          variant="primary"
-          size="lg"
-          trailingIcon={<ArrowRight className="h-4 w-4" />}
-        >
+      <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6 lg:px-8">
+        <ButtonLink href="/product" variant="primary" size="lg">
           See the product
         </ButtonLink>
       </section>

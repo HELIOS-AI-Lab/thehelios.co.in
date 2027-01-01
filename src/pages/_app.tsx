@@ -1,28 +1,18 @@
 import type { AppProps } from 'next/app';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { MotionConfig } from 'framer-motion';
 
 import { siteConfig } from '@/lib/site';
 import CookieBanner from '@/components/shared/CookieBanner';
-import ScrollProgress from '@/components/ui/ScrollProgress';
 
 // Import global CSS (ensure this file exists as shown in Step 4)
 import '@/styles/globals.css';
 
-// Load Design System Fonts
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
+// Same pair as the live app
+const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -37,7 +27,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Head>
         {/* charSet is emitted by next/document automatically — don't duplicate it here */}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#131921" />
+        <meta name="theme-color" content="#0F2F31" />
         <meta name="format-detection" content="telephone=no" />
 
         {/* Icons — sized variants, so the tab no longer pulls the 907 KB master */}
@@ -54,15 +44,12 @@ export default function App({ Component, pageProps }: AppProps) {
         The antialiased class ensures crisp rendering across browsers.
       */}
       <div
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased text-text-primary bg-surface-page min-h-screen`}
+        className={`${body.variable} ${display.variable} font-sans antialiased text-text-primary bg-surface-page min-h-screen`}
       >
-        <ScrollProgress />
-
         {/*
           Keying on the route remounts the subtree on navigation, which restarts
-          the CSS entrance. This is a plain <div>, not a <motion.div> — see the
-          note at the top of @/lib/motion for why wrapping every page in a
-          motion component broke both rendering and the scroll reveals.
+          the CSS entrance. Keep this a plain <div>: a <motion.div> around every
+          page left the screen blank and broke the scroll-triggered animations.
         */}
         <div key={router.asPath} className="animate-page-enter">
           <Component {...pageProps} />

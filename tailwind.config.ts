@@ -9,33 +9,33 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'monospace'],
+        sans: ['var(--font-body)', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-body)', 'sans-serif'],
       },
       colors: {
-        // Deep Ink Navy 
+        // Deep teal ink, from the logo and the live app
         primary: {
-          50: '#F3F4F6',
-          100: '#E2E5EA',
-          200: '#C6CCD5',
-          300: '#96A0B0',
-          400: '#5C677D',
-          500: '#232F3E',
-          600: '#1B2430',
-          700: '#131921', // Main Background/Headers
-          800: '#0E121A',
-          900: '#0A0D13',
+          50: '#F2F6F6',
+          100: '#DFE9E8',
+          200: '#BFD1D0',
+          300: '#8FABAA',
+          400: '#557473',
+          500: '#235552',
+          600: '#17413F',
+          700: '#0F2F31',
+          800: '#0A2224',
+          900: '#071819',
         },
-        // Signal Orange
+        // App teal
         accent: {
-          50: '#FFF7ED',
-          100: '#FFEDD5',
-          200: '#FED7AA',
-          300: '#FDBA74',
-          400: '#FB923C',
-          500: '#F97316', // Primary CTA
-          600: '#EA580C',
-          700: '#C2410C',
+          50: '#E7F3F2',
+          100: '#CFE8E5',
+          200: '#A6D8D2',
+          300: '#86D3CB',
+          400: '#62CBC1',
+          500: '#3CB9AE', // Primary buttons
+          600: '#0B7A75', // Text and icons on white
+          700: '#08625E',
         },
         neutral: {
           50: '#FAFAFA',
@@ -50,18 +50,18 @@ const config: Config = {
         error: { 500: '#EF4444', 600: '#DC2626', 700: '#B91C1C' },
         success: { 50: '#F0FDF4', 500: '#22C55E' },
         warning: { 500: '#F59E0B' },
-        link: { 50: '#EFF6FF', 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8' },
+        link: { 50: '#E7F3F2', 500: '#0B7A75', 600: '#0B7A75', 700: '#08625E' },
         
         // Semantic Tokens mapping
         surface: {
           page: '#FFFFFF',
           card: '#FFFFFF',
-          sunken: '#FAFAFA',
+          sunken: '#F2F6F6',
         },
         text: {
-          primary: '#131921',
-          secondary: '#5C677D',
-          tertiary: '#96A0B0',
+          primary: '#17202B',
+          secondary: '#4D5968',
+          tertiary: '#5F6A7A',
         },
         border: {
           default: '#E2E5EA',
@@ -75,7 +75,7 @@ const config: Config = {
         // Lift used on hover for cards and feature tiles
         'lift': '0 18px 32px -12px rgba(19, 25, 33, 0.16), 0 6px 12px -6px rgba(19, 25, 33, 0.08)',
         // Warm halo for accent-coloured CTAs
-        'accent': '0 8px 24px -8px rgba(249, 115, 22, 0.55)',
+        'accent': '0 8px 24px -8px rgba(11, 122, 117, 0.45)',
       },
       transitionTimingFunction: {
         'standard': 'cubic-bezier(0.16, 1, 0.3, 1)', // Smooth, professional easing

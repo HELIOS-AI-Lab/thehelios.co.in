@@ -1,5 +1,4 @@
 import React from 'react';
-import { ShieldCheck, Database, Lock } from 'lucide-react';
 
 import Seo from '@/components/shared/Seo';
 import LegalLayout, { LegalSection } from '@/components/shared/LegalLayout';
@@ -39,20 +38,17 @@ export default function PrivacyPage() {
       />
 
       <LegalLayout
-        eyebrow="Privacy"
-        icon={<ShieldCheck className="h-4 w-4" />}
         title="Privacy Policy"
         effectiveDate="1 January 2027"
         effectiveDateISO="2027-01-01"
       >
         <LegalSection
           title="1. What we collect"
-          icon={<Database className="h-5 w-5 text-accent-500" />}
         >
           <p className="mb-4">
             HELIOS collects the data it needs to show and explain your portfolio:
           </p>
-          <ul className="list-disc space-y-2 pl-5 text-[14px]">
+          <ul className="list-disc space-y-2 pl-5 text-[16px]">
             <li>
               <strong className="text-text-primary">Identity and contact:</strong>{' '}
               name, email address and sign-in details.
@@ -71,12 +67,11 @@ export default function PrivacyPage() {
 
         <LegalSection
           title="2. Where data is processed"
-          icon={<Lock className="h-5 w-5 text-accent-500" />}
         >
           <p className="mb-4">
             HELIOS runs in two places, and broker access tokens are encrypted:
           </p>
-          <ul className="list-disc space-y-2 pl-5 text-[14px]">
+          <ul className="list-disc space-y-2 pl-5 text-[16px]">
             <li>
               <strong className="text-text-primary">Our own AI servers:</strong>{' '}
               some AI explanations are produced by language models that we run
@@ -96,7 +91,7 @@ export default function PrivacyPage() {
             We do not sell your data, and it is never used to train third-party
             models. We use it to:
           </p>
-          <ul className="list-disc space-y-2 pl-5 text-[14px]">
+          <ul className="list-disc space-y-2 pl-5 text-[16px]">
             <li>Show your portfolio and explain what changed.</li>
             <li>
               Answer your questions and send the alerts you set.

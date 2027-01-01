@@ -136,11 +136,10 @@ export default function ContactForm({ variant = 'general' }: ContactFormProps) {
           <CheckCircle2 className="h-6 w-6 text-success-500" />
         </motion.div>
         <h3 className="mb-1 text-[16px] font-bold text-text-primary">
-          Message sent successfully
+          Message sent
         </h3>
         <p className="text-[13px] leading-relaxed text-text-secondary">
-          Thank you for reaching out to HELIOS AI Labs. We will get back to you
-          shortly.
+          We will reply by email.
         </p>
       </motion.div>
     );
@@ -261,10 +260,6 @@ export default function ContactForm({ variant = 'general' }: ContactFormProps) {
           disabled={isSubmitting}
           className="group relative inline-flex h-11 w-full min-w-[140px] items-center justify-center gap-2 overflow-hidden rounded-lg bg-accent-500 px-5 text-[14px] font-semibold text-primary-700 sm:h-10 sm:w-auto transition-all duration-200 ease-standard hover:bg-accent-400 hover:shadow-accent active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500 disabled:shadow-none disabled:active:scale-100"
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 ease-standard group-hover:translate-x-full"
-          />
           {isSubmitting ? (
             <>
               <Loader2 className="relative h-4 w-4 animate-spin" />
@@ -272,7 +267,7 @@ export default function ContactForm({ variant = 'general' }: ContactFormProps) {
             </>
           ) : (
             <>
-              <span className="relative">Submit details</span>
+              <span className="relative">Send message</span>
               <Send className="relative h-3.5 w-3.5 transition-transform duration-200 ease-standard group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </>
           )}

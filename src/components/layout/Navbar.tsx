@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EASE_STANDARD } from '@/lib/motion';
 import { siteConfig } from '@/lib/site';
@@ -81,19 +81,14 @@ export default function Navbar() {
           : 'h-16 bg-primary-700 border-transparent'
       } text-white`}
     >
-      <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+      <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto">
 
         {/* Brand with Next.js Image */}
         <Link
           href="/"
-          className="flex items-center gap-3 font-bold text-[15px] tracking-tight group"
+          className="flex items-center gap-3 font-bold text-[17px] tracking-tight group"
         >
-          <motion.div
-            whileHover={{ rotate: -6, scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-            className="relative w-8 h-8 rounded overflow-hidden flex items-center justify-center bg-white/5 border border-white/10 group-hover:border-accent-500/60 transition-colors"
-          >
+          <div className="h-8 w-8 overflow-hidden rounded">
             <Image
               src="/assets/helios-ai-logo-256.png"
               alt="HELIOS AI Labs"
@@ -103,8 +98,8 @@ export default function Navbar() {
               className="object-contain h-full w-full"
               priority
             />
-          </motion.div>
-          <span className="hidden sm:block transition-colors group-hover:text-accent-300">
+          </div>
+          <span>
             HELIOS AI Labs
           </span>
         </Link>
@@ -121,7 +116,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`group/link text-[13px] font-medium px-3.5 py-1.5 rounded-md transition-colors duration-200 ease-standard relative ${
+                className={`group/link text-[15px] font-medium px-3.5 py-1.5 rounded-md transition-colors duration-200 ease-standard relative ${
                   isActive
                     ? 'text-white'
                     : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -147,18 +142,9 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <Link
             href={siteConfig.product.url}
-            className="group relative inline-flex items-center justify-center gap-1.5 h-8 px-4 text-[13px] font-semibold bg-accent-500 text-primary-700 rounded transition-all duration-150 ease-standard overflow-hidden hover:bg-accent-400 hover:shadow-accent active:scale-[0.97]"
+            className="group relative inline-flex items-center justify-center gap-1.5 h-10 px-4 text-[15px] font-semibold bg-accent-500 text-primary-700 rounded transition-all duration-150 ease-standard overflow-hidden hover:bg-accent-400 hover:shadow-accent active:scale-[0.97]"
           >
-            {/* Light sweeps across the button on hover */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-standard group-hover:translate-x-full"
-            />
-            <span className="relative">Open app</span>
-            <ArrowRight
-              className="relative w-3.5 h-3.5 transition-transform duration-200 ease-standard group-hover:translate-x-0.5"
-              strokeWidth={2.5}
-            />
+            Open app
           </Link>
         </div>
 

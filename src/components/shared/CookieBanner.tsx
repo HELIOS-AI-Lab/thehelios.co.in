@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Cookie } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 import { EASE_SOFT } from '@/lib/motion';
 
 const STORAGE_KEY = 'helios_cookie_consent';
@@ -44,67 +44,36 @@ export default function CookieBanner() {
 
   const isVisible = stored === '' && !dismissed;
 
-  const record = useCallback((choice: 'accepted' | 'declined') => {
+  const dismiss = () => {
     try {
-      localStorage.setItem(STORAGE_KEY, choice);
+      localStorage.setItem(STORAGE_KEY, 'seen');
     } catch {
       /* see getSnapshot */
     }
     setDismissed(true);
-  }, []);
+  };
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          role="dialog"
-          aria-live="polite"
-          aria-label="Cookie preferences"
-          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 24, scale: 0.97 }}
+          role="region"
+          aria-label="Cookie notice"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.4, ease: EASE_SOFT }}
-          className="fixed bottom-3 left-3 right-3 z-50 sm:bottom-4 sm:left-4 sm:right-4 md:left-6 md:right-auto md:w-[420px]"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-border-default bg-white"
         >
-          <div className="flex flex-col gap-4 rounded-xl border border-border-default bg-surface-card/95 p-4 shadow-lift backdrop-blur-xl sm:p-5">
-            <div className="flex gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600">
-                <Cookie className="h-4 w-4" />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <h2 className="text-[14px] font-semibold text-text-primary">
-                  This website uses cookies
-                </h2>
-                <p className="text-[13px] leading-relaxed text-text-secondary">
-                  We use cookies to analyse website traffic and optimise your
-                  experience. Accepting aggregates your data with all other user
-                  data. Read our{' '}
-                  <Link
-                    href="/cookies"
-                    className="font-medium text-link-600 underline underline-offset-2 hover:text-link-700"
-                  >
-                    Cookie Policy
-                  </Link>
-                  .
-                </p>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-2 pt-1">
-              <button
-                onClick={() => record('declined')}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-border-default bg-white px-3 text-[13px] font-semibold text-text-primary transition-all duration-150 ease-standard hover:border-border-strong hover:bg-neutral-100 active:scale-[0.97] sm:h-9 sm:flex-none"
-              >
-                Decline
-              </button>
-
-              <button
-                onClick={() => record('accepted')}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-accent-500 px-4 text-[13px] font-semibold text-primary-700 transition-all duration-150 ease-standard hover:bg-accent-400 hover:shadow-accent active:scale-[0.97] sm:h-9 sm:flex-none"
-              >
-                Accept
-              </button>
-            </div>
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <p className="text-[14px] text-text-secondary">
+              This website stores only what it needs to work. Read our{' '}
+              <Link href="/cookies" className="font-medium text-link-600 underline underline-offset-2">
+                Cookie Policy
+              </Link>
+              .
+            </p>
+            <Button onClick={dismiss}>OK</Button>
           </div>
         </motion.div>
       )}

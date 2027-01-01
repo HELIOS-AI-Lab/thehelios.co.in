@@ -1,23 +1,9 @@
-import React from 'react';
-import {
-  ArrowRight,
-  Bell,
-  CheckCircle2,
-  FileText,
-  Layers,
-  LineChart,
-  MessageSquareText,
-  Calculator,
-} from 'lucide-react';
-
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/shared/Seo';
-import { HeroSection } from '@/components/ui/HeroSection';
-import { ButtonLink } from '@/components/ui/Button';
-import SectionHeading from '@/components/ui/SectionHeading';
 import ClosingCta from '@/components/shared/ClosingCta';
-import { FeatureGrid, FeatureItem } from '@/components/ui/FeatureGrid';
-import { RevealText } from '@/components/ui/Reveal';
+import AlertDemo from '@/components/demos/AlertDemo';
+import { ButtonLink } from '@/components/ui/Button';
+import PageHeader from '@/components/ui/PageHeader';
 import { siteConfig } from '@/lib/site';
 import {
   breadcrumbSchema,
@@ -34,36 +20,30 @@ const DESCRIPTION =
 // Only capabilities that are live in the app.
 const features = [
   {
-    icon: <Layers className="h-5 w-5" />,
     title: 'All accounts together',
     description:
       'Zerodha Kite, Upstox, Angel One, Fyers, ICICI Direct and Groww in one portfolio.',
   },
   {
-    icon: <FileText className="h-5 w-5" />,
     title: 'CAS statement upload',
     description:
       'Add mutual funds and demat holdings from your Consolidated Account Statement.',
   },
   {
-    icon: <MessageSquareText className="h-5 w-5" />,
     title: 'Ask CIO',
     description:
       'An AI assistant that explains your own figures in plain language. It does not tell you what to buy or sell.',
   },
   {
-    icon: <LineChart className="h-5 w-5" />,
     title: 'What-if and paper trading',
     description: 'Try an idea with simulated money before you act on it.',
   },
   {
-    icon: <Bell className="h-5 w-5" />,
     title: 'Alerts',
     description:
       'Get told when something in your portfolio crosses a level you set.',
   },
   {
-    icon: <Calculator className="h-5 w-5" />,
     title: 'Free calculators and guides',
     description:
       'Brokerage, tax and savings calculators, with short guides for Indian investors.',
@@ -93,75 +73,52 @@ const jsonLd = buildJsonLd(
   ])
 );
 
+const H2 = 'text-[clamp(1.9rem,1.2rem+2.6vw,3.25rem)] font-bold leading-[1.05]';
+
 export default function ProductPage() {
   return (
     <Layout>
       <Seo title={TITLE} description={DESCRIPTION} path="/product" jsonLd={jsonLd} />
 
-      <HeroSection
-        theme="light"
-        alignment="center"
-        badge="HELIOS"
-        title={
-          <>
-            <RevealText text="Every account." />
-            <br />
-            <RevealText text="One clear view." className="text-accent-700" />
-          </>
-        }
-        subtitle="HELIOS is a web app that reads your broker accounts and statements, shows them as one portfolio, and explains what moved and why."
-        primaryAction={
-          <ButtonLink
-            href={siteConfig.product.url}
-            variant="primary"
-            size="lg"
-            trailingIcon={<ArrowRight className="h-4 w-4" />}
-          >
-            Open HELIOS
-          </ButtonLink>
-        }
-        secondaryAction={
-          <ButtonLink href="/contact" variant="secondary" size="lg">
-            Ask a question
-          </ButtonLink>
-        }
-      />
-
-      <section
-        id="features"
-        className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      <PageHeader
+        title="Every account in one clear view"
+        lead="HELIOS is a web app that reads your broker accounts and statements, shows them as one portfolio, and explains what moved and why."
       >
-        <SectionHeading
-          eyebrow="Features"
-          title="What you can do with HELIOS"
-          align="center"
-          className="mb-10 sm:mb-12 lg:mb-16"
-        />
-        <FeatureGrid columns={3}>
-          {features.map((feature) => (
-            <FeatureItem key={feature.title} {...feature} />
-          ))}
-        </FeatureGrid>
+        <ButtonLink href={siteConfig.product.url} variant="primary" size="lg">
+          Open HELIOS
+        </ButtonLink>
+      </PageHeader>
+
+      <section id="features" className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <h2 className={`${H2} mb-12`}>What you can do with HELIOS</h2>
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+          <dl className="space-y-8">
+            {features.map((feature) => (
+              <div key={feature.title} className="sm:grid sm:grid-cols-[13rem_1fr] sm:gap-6">
+                <dt className="text-[18px] font-semibold leading-snug">{feature.title}</dt>
+                <dd className="mt-1 max-w-[48ch] text-[16px] leading-relaxed text-text-secondary sm:mt-0">
+                  {feature.description}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="lg:sticky lg:top-24 lg:self-start">
+            <AlertDemo />
+          </div>
+        </div>
       </section>
 
-      <section className="border-y border-border-subtle bg-surface-sunken py-16 sm:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="How it works"
-            title="From sign-up to your first answer"
-            className="mb-10"
-          />
-          <ol className="grid gap-6 md:grid-cols-3">
+      <section className="bg-accent-50 py-20 lg:py-28">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <h2 className={`${H2} mb-12`}>From sign-up to your first answer</h2>
+          <ol className="grid gap-10 md:grid-cols-3">
             {steps.map(([title, text], i) => (
-              <li
-                key={title}
-                className="rounded-xl border border-border-default bg-surface-card p-6"
-              >
-                <span className="text-[13px] font-bold text-accent-700">
-                  Step {i + 1}
+              <li key={title}>
+                <span className="font-display text-[56px] font-bold leading-none text-accent-600">
+                  {i + 1}
                 </span>
-                <h3 className="mb-2 mt-1 text-[18px] font-bold">{title}</h3>
-                <p className="text-[14px] leading-relaxed text-text-secondary">
+                <h3 className="mt-3 text-[20px] font-semibold">{title}</h3>
+                <p className="mt-2 max-w-[36ch] text-[16px] leading-relaxed text-text-secondary">
                   {text}
                 </p>
               </li>
@@ -170,26 +127,12 @@ export default function ProductPage() {
         </div>
       </section>
 
-      <section id="security" className="bg-primary-700 py-16 text-white sm:py-20 lg:py-24">
-        <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          <SectionHeading
-            eyebrow="Security"
-            title="HELIOS can read. It can never trade."
-            description="There is no code in HELIOS that places an order, and an automated test stops the build if any appears."
-            inverse
-          />
-          <ul className="space-y-4">
+      <section id="security" className="bg-primary-700 py-20 text-white lg:py-28">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+          <h2 className={H2}>HELIOS can read. It can never trade.</h2>
+          <ul className="space-y-5 text-[17px] leading-relaxed text-white/85">
             {security.map((point) => (
-              <li
-                key={point}
-                className="flex items-start gap-3 text-[15px] leading-relaxed text-white/80"
-              >
-                <CheckCircle2
-                  aria-hidden="true"
-                  className="mt-0.5 h-5 w-5 shrink-0 text-accent-500"
-                />
-                {point}
-              </li>
+              <li key={point}>{point}</li>
             ))}
           </ul>
         </div>
